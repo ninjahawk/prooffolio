@@ -83,7 +83,8 @@ def check_paths(repo, ref, student, ev):
             continue
         folder = [f for f in repo.files if f.startswith(clean.rstrip("/") + "/")]
         if folder:
-            ev.append(_sup("path", f"folder {clean.rstrip('/')}/ exists with {len(folder)} file(s)", path=clean))
+            ev.append(_sup("path", f"folder {clean.rstrip('/')}/ exists with {len(folder)} file(s)", path=clean,
+                           count=len(folder)))
             scope += folder
             continue
         gone = [k for k in repo.history if k == clean or k.endswith("/" + clean)]
@@ -217,7 +218,7 @@ def _numbers_in(line):
             continue
         if m.group(2):
             v *= {"k": 1e3, "m": 1e6, "b": 1e9}[m.group(2).lower()]
-        out.append((v, bool(m.group(3))))
+        out.append((v, bool(m.group(3)), line[m.end():m.end() + 16].lower()))
     return out
 
 
@@ -233,6 +234,10 @@ def check_numbers(repo, ref, student, ev):
             ev.append((_sup if ok else _con)("number", f"{student} authored {mine} of {len(repo.commits)} commits "
                                              f"(claim says {raw})"))
             continue
+        counted = [e for e in ev if e.check == "path" and e.pointer.get("count") == v]
+        if counted:
+            ev.append(_sup("number", f"folder {counted[0].pointer['path']} holds exactly {int(v)} files (claim says {raw})"))
+            continue
         pct = unit == "%"
         anchors = list(ref.anchors) or ([unit] if unit and not pct and unit != "x" else [])
         lines = []
@@ -243,12 +248,16 @@ def check_numbers(repo, ref, student, ev):
             lines = repo.grep(lit, fixed=True, per_file=5) if len(lit.replace(",", "").replace(".", "")) >= 3 else []
         equal, other = [], []
         for f, ln, txt in lines:
-            if not pct and unit and unit != "x" and not ref.anchors and stem(unit) not in txt.lower():
-                continue
-            for n, is_pct in _numbers_in(txt):
-                if pct and not is_pct:
+            low = txt.lower()
+            for n, is_pct, tail in _numbers_in(txt):
+                if pct != is_pct:
                     continue
-                (equal if _same(v, n, approx) else other).append((f, ln, txt, n))
+                named = pct or not unit or unit == "x" or stem(unit) in low
+                if _same(v, n, approx):
+                    if named or ref.anchors:
+                        equal.append((f, ln, txt, n))
+                elif pct or (unit and unit != "x" and stem(unit) in tail):
+                    other.append((f, ln, txt, n))     # a different figure with the same unit right after it
         art = [e for e in equal if not is_doc(e[0])]
         if art:
             f, ln, txt, _ = art[0]
@@ -401,7 +410,8 @@ def decide(repo: ReadOnlyRepo, text: str, student: str | None = None, llm=None, 
     check_numbers(repo, ref, student, ev)
     sugg = []
     if ctype in (ClaimType.CODE, ClaimType.SKILL) or (ctype == ClaimType.RESULT and not ref.numbers):
-        terms = [t for t in ref.terms if t not in {stem(Path(p).stem.lower()) for p in ref.paths}]
+        cited = " ".join(ref.paths + scope).lower()
+        terms = [t for t in ref.terms if t not in cited]      # a word that is part of a cited path is already checked
         found, missing, sugg = check_terms(repo, terms, scope, student, ev)
         if missing and llm is not None:
             # The model reads the prose and proposes other spellings. Its words can only add WEAK evidence.

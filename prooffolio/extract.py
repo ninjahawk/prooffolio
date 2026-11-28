@@ -84,7 +84,7 @@ IGNORE_NAMES = {"github", "readme", "javascript", "typescript", "pytorch", "tens
                 "fastapi", "langchain", "openai", "latex", "sqlite", "postgresql", "mongodb", "gdscript", "matplotlib"}
 
 SHA_RE = re.compile(r"(?<![\w/.-])([0-9a-f]{7,40})(?![\w.-])")
-PATH_RE = re.compile(r"(?<![\w/@:.-])((?:[\w.-]+/)*[\w-][\w.-]*\.[A-Za-z][A-Za-z0-9]{0,5}|(?:[\w.-]+/)+[\w.-]+/?)(?![\w/])")
+PATH_RE = re.compile(r"(?<![\w/@:.-])((?:[\w.-]+/)*[\w-][\w.-]*\.[A-Za-z][A-Za-z0-9]{0,5}|(?:[\w.-]+/)+[\w.-]+/?|[\w.-]{2,}/(?=\s|$|[,.;)]))(?![\w/])")
 NUM_RE = re.compile(r"(?<![\w.$-])(~?\d[\d,]*(?:\.\d+)?)\s*([kKmMbB](?![a-zA-Z]))?\s*(%|[x×](?![a-zA-Z])|[A-Za-z][A-Za-z-]*)?")
 WORD_NUM = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 PEOPLE_UNITS = r"teammates?|people|persons?|developers?|students?|contributors?|engineers?|collaborators?|others|members?|authors?|classmates?|peers?"
@@ -152,7 +152,19 @@ def extract(text: str) -> Referents:
         elif re.fullmatch(r"[A-Za-z_][\w.:]*(\(\))?", tok):
             r.symbols.append(re.split(r"[.:]+", tok.rstrip("()"))[-1])
         blank("`" + raw + "`")
-    # 2. technologies (before paths, so "Three.js" and "Node.js" are not read as files)
+    # 2. paths
+    for m in PATH_RE.finditer(work):
+        tok = m.group(1)
+        if re.fullmatch(r"(e\.g|i\.e|etc|vs|v?\d[\d.]*\w?)\.?", tok, re.I) or tok.lower() in ("and/or", "ci/cd", "i/o", "input/output", "node.js", "three.js", "next.js", "vue.js"):
+            continue
+        if "/" not in tok and not re.search(r"\.(py|js|ts|tsx|jsx|rs|go|c|h|cpp|hpp|cs|java|kt|swift|gd|rb|php|sh|ps1|"
+                                           r"md|txt|json|ya?ml|toml|csv|html|css|sql|asm|s|tex|ipynb|cfg|ini|flux|bin|"
+                                           r"lock|xml|svg|png|jpg|gif|pdf|mjs)$", tok, re.I):
+            continue
+        r.paths.append(tok)
+    for p in r.paths:
+        blank(p)
+    # 2b. technologies
     for name, (pat, _) in TECH.items():
         if re.search(pat, work, re.I):
             r.techs.append(name)
@@ -168,18 +180,6 @@ def extract(text: str) -> Referents:
     for m in re.finditer(r"\b([A-Za-z_]\w*)\(\)", work):
         r.symbols.append(m.group(1))
     work = re.sub(r"\b[A-Za-z_]\w*\(\)", " ", work)
-    # 5. paths
-    for m in PATH_RE.finditer(work):
-        tok = m.group(1)
-        if re.fullmatch(r"(e\.g|i\.e|etc|vs|v?\d[\d.]*\w?)\.?", tok, re.I) or tok.lower() in ("and/or", "ci/cd", "i/o", "input/output"):
-            continue
-        if "/" not in tok and not re.search(r"\.(py|js|ts|tsx|jsx|rs|go|c|h|cpp|hpp|cs|java|kt|swift|gd|rb|php|sh|ps1|"
-                                           r"md|txt|json|ya?ml|toml|csv|html|css|sql|asm|s|tex|ipynb|cfg|ini|flux|bin|"
-                                           r"lock|xml|svg|png|jpg|gif|pdf|mjs)$", tok, re.I):
-            continue
-        r.paths.append(tok)
-    for p in r.paths:
-        blank(p)
     # 6. collaboration
     m = TEAM_N_RE.search(text)
     if SOLO_RE.search(text):
@@ -199,6 +199,8 @@ def extract(text: str) -> Referents:
         after = work[m.end(1): m.end(1) + 5].lower()
         if after.startswith(("-bit", " bit", "-d ", "d ")) or re.match(r"\d{4}$", raw) and 1990 <= int(raw) <= 2100 and not unit.startswith("%"):
             continue
+        if not unit.startswith("%") and re.search(r"[A-Z][A-Z0-9]+[ -]$", work[:m.start()]):
+            continue                      # a model number, as in "RTX 5070"
         try:
             v, approx = parse_number(raw, suf)
         except ValueError:
