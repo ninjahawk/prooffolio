@@ -33,7 +33,8 @@ def home() -> Path:
 
 
 def is_doc(path: str) -> bool:
-    return Path(path).suffix.lower() in DOC_EXT or bool(DOC_NAMES.search(path))
+    name = path.rsplit("/", 1)[-1]
+    return Path(path).suffix.lower() in DOC_EXT or bool(DOC_NAMES.search(path)) or name.startswith(".git")
 
 
 def is_test(path: str) -> bool:
@@ -119,18 +120,42 @@ class ReadOnlyRepo:
         return hist
 
     @cached_property
+    def _identity(self) -> dict:
+        """lower-cased author name -> one display name per person. Two names are the same person when
+        they share a name (ignoring case) or an email address."""
+        group: dict = {}          # key (name or email) -> group id
+        members: dict = {}        # group id -> {display name: commits}
+        for c in self.commits:
+            keys = [c["author"].lower(), "<" + c["email"].lower() + ">"]
+            gids = {group[k] for k in keys if k in group}
+            gid = min(gids) if gids else len(members) + 1000 * len(group)
+            members.setdefault(gid, {})
+            for other in gids - {gid}:
+                for n, k in members.pop(other).items():
+                    members[gid][n] = members[gid].get(n, 0) + k
+                for k2, v in list(group.items()):
+                    if v == other:
+                        group[k2] = gid
+            for k in keys:
+                group[k] = gid
+            members[gid][c["author"]] = members[gid].get(c["author"], 0) + 1
+        out = {}
+        for names in members.values():
+            display = max(names, key=lambda n: (names[n], len(n)))
+            for n in names:
+                out[n.lower()] = display
+        return out
+
+    @cached_property
     def authors(self) -> dict:
-        """display name -> commit count. Identities are merged by lower-cased name. Co-authors count."""
+        """display name -> commit count, one entry per person. Co-authored-by trailers count as people."""
         counts: dict = {}
         for c in self.commits:
-            counts[c["author"]] = counts.get(c["author"], 0) + 1
+            who = self._identity[c["author"].lower()]
+            counts[who] = counts.get(who, 0) + 1
             for name in re.findall(r"(?im)^co-authored-by:\s*([^<\n]+)", c["body"]):
-                counts.setdefault(name.strip(), 0)
-        merged: dict = {}
-        for name, n in counts.items():
-            key = next((k for k in merged if k.lower() == name.lower()), name)
-            merged[key] = merged.get(key, 0) + n
-        return dict(sorted(merged.items(), key=lambda kv: -kv[1]))
+                counts.setdefault(self._identity.get(name.strip().lower(), name.strip()), 0)
+        return dict(sorted(counts.items(), key=lambda kv: -kv[1]))
 
     @cached_property
     def default_student(self) -> str:
@@ -156,7 +181,8 @@ class ReadOnlyRepo:
         return hits[0] if len(hits) == 1 else None
 
     def is_student(self, author: str, student: str) -> bool:
-        return author.lower() == student.lower()
+        ident = self._identity
+        return ident.get(author.lower(), author).lower() == ident.get(student.lower(), student).lower()
 
     def student_commits(self, path: str, student: str) -> list:
         by = {c["sha"]: c for c in self.commits}
@@ -164,7 +190,7 @@ class ReadOnlyRepo:
 
     def path_authors(self, path: str) -> list:
         by = {c["sha"]: c for c in self.commits}
-        return sorted({by[sha]["author"] for sha, _ in self.history.get(path, [])})
+        return sorted({self._identity[by[sha]["author"].lower()] for sha, _ in self.history.get(path, [])})
 
     def deleted_in(self, path: str):
         h = self.history.get(path)
@@ -206,6 +232,8 @@ class ReadOnlyRepo:
                 path = parts[0].split(":", 1)[1] if ":" in parts[0] else parts[0]
                 if keep is not None and path not in keep:
                     continue
+                if len(parts[2]) > 200 and " " not in parts[2][:200]:
+                    continue                      # one long unbroken line: embedded data, not text
                 hits.append((path, int(parts[1]) if parts[1].isdigit() else 0, parts[2][:240].strip()))
         return hits
 

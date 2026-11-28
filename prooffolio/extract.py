@@ -188,7 +188,7 @@ def extract(text: str) -> Referents:
         blank(m.group(0))
         g = next(x for x in m.groups() if x)
         n = WORD_NUM.get(g.lower()) or int(g)
-        r.collab = {"mode": "team", "n": n + (1 if re.search(r"(with|alongside) ", m.group(0), re.I) else 0)}
+        r.collab = {"mode": "team", "n": n + (1 if re.search(r"(with|alongside) .*(other|fellow|more) ", m.group(0), re.I) else 0)}
     elif TEAM_RE.search(text):
         r.collab = {"mode": "team", "n": None}
     elif SOFT_RE.search(text):

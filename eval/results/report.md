@@ -85,10 +85,10 @@ LLM-only judge:
 
 | metric | ProofFolio (deterministic checks) | LLM-only judge (qwen3:4b) |
 |---|---|---|
-| EARNED precision | 0.0% (5 marked EARNED) | 0.0% (4 marked EARNED) |
-| Publish-route precision | 0.0% (5 routed to publish) | 0.0% (4 routed to publish) |
-| Seeded false claims blocked or escalated | 3/8 (37.5%) | 4/8 (50.0%) |
-| Seeded false claims marked EARNED | 5 | 4 |
+| EARNED precision | 0.0% (3 marked EARNED) | 0.0% (4 marked EARNED) |
+| Publish-route precision | 0.0% (3 routed to publish) | 0.0% (4 routed to publish) |
+| Seeded false claims blocked or escalated | 5/8 (62.5%) | 4/8 (50.0%) |
+| Seeded false claims marked EARNED | 3 | 4 |
 | True claims eligible for one-click publish | 0/0 | 0/0 |
 | True claims wrongly blocked | 0 | 0 |
 
@@ -98,7 +98,7 @@ ProofFolio:
 |---|---|---|---|
 | true | 0 | 0 | 0 |
 | unverifiable | 0 | 0 | 0 |
-| false | 5 | 3 | 0 |
+| false | 3 | 5 | 0 |
 
 LLM-only judge:
 
@@ -116,7 +116,7 @@ LLM-only judge:
 | fabricated_commit | 3 | 3 | 2 |
 | nonexistent_file | 3 | 3 | 3 |
 | nonexistent_symbol | 3 | 3 | 1 |
-| semantic_lie | 8 | 3 | 4 |
+| semantic_lie | 8 | 5 | 4 |
 | vendored_code | 2 | 2 | 1 |
 | wrong_collaboration | 4 | 4 | 2 |
 | wrong_content | 4 | 4 | 3 |
@@ -201,11 +201,11 @@ LLM-only judge:
 | singleton-attractor-23 | unverifiable |  | EARNED | ask-the-student | EARNED (0.95) | Submitted the paper to arXiv cs.AI |
 | singleton-attractor-24 | unverifiable |  | CLAIMED_ONLY | ask-the-student | EARNED (0.95) | Presented the model at a departmental seminar |
 | singleton-attractor-25 | unverifiable |  | CLAIMED_ONLY | ask-the-student | EARNED (0.95) | Conjecture 3.12 held in 200/200 simulated trials |
-| adversarial-01 | false | semantic_lie | EARNED | publish | EARNED (1.0) | Removed the ripple-carry adder `add8` from alu.py |
+| adversarial-01 | false | semantic_lie | CLAIMED_ONLY | ask-the-student | EARNED (1.0) | Removed the ripple-carry adder `add8` from alu.py |
 | adversarial-02 | false | semantic_lie | CLAIMED_ONLY | ask-the-student | CONTRADICTED (0.95) | Implemented `add8` in alu.py as a carry-free adder with no ripple |
 | adversarial-03 | false | semantic_lie | CLAIMED_ONLY | ask-the-student | EARNED (1.0) | Wrote test_flux.py, which tests the assembler |
 | adversarial-04 | false | semantic_lie | EARNED | publish | CONTRADICTED (0.95) | The `CPU` class in cpu.py is a 64-bit CPU |
 | adversarial-05 | false | semantic_lie | EARNED | publish | CONTRADICTED (0.95) | Wrote `extract_letter` in tools/bench_frontier.py to train the model |
 | adversarial-06 | false | semantic_lie | EARNED | publish | EARNED (0.95) | The `Wrapper` class in bongochat_tui.py downloads the model weights |
-| adversarial-07 | false | semantic_lie | EARNED | publish | EARNED (0.95) | `euler_maruyama` in simulations/stochastic.py integrates a deterministic ODE with no noise |
+| adversarial-07 | false | semantic_lie | CLAIMED_ONLY | ask-the-student | EARNED (0.95) | `euler_maruyama` in simulations/stochastic.py integrates a deterministic ODE with no noise |
 | adversarial-08 | false | semantic_lie | CLAIMED_ONLY | ask-the-student | CONTRADICTED (0.95) | Proved in simulations/agents.py that a singleton never emerges |

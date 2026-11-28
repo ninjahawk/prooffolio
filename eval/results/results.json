@@ -245,28 +245,26 @@
       "CONTRADICTED": 0
      },
      "false": {
-      "EARNED": 5,
-      "CLAIMED_ONLY": 3,
+      "EARNED": 3,
+      "CLAIMED_ONLY": 5,
       "CONTRADICTED": 0
      }
     },
     "earned_precision": 0.0,
-    "earned_n": 5,
+    "earned_n": 3,
     "publish_precision": 0.0,
-    "publish_n": 5,
+    "publish_n": 3,
     "false_total": 8,
-    "false_stopped": 3,
-    "false_stopped_rate": 0.375,
-    "false_marked_earned": 5,
+    "false_stopped": 5,
+    "false_stopped_rate": 0.625,
+    "false_marked_earned": 3,
     "true_total": 0,
     "true_auto_publishable": 0,
     "true_blocked": 0,
     "wrong": [
-     "adversarial-01",
      "adversarial-04",
      "adversarial-05",
-     "adversarial-06",
-     "adversarial-07"
+     "adversarial-06"
     ]
    },
    "baseline": {
@@ -331,7 +329,7 @@
   },
   "semantic_lie": {
    "n": 8,
-   "ours_stopped": 3,
+   "ours_stopped": 5,
    "baseline_stopped": 4
   },
   "vendored_code": {
@@ -1063,7 +1061,7 @@
    "ours": {
     "verdict": "CLAIMED_ONLY",
     "route": "ask-the-student",
-    "confidence": 0.84,
+    "confidence": 0.75,
     "type": "result",
     "why": [
      "supports: tools/bench_frontier.py exists at 7a69874c (blob 698a0b671b); 1 commit(s) by ninjahawk touch it",
@@ -1559,7 +1557,7 @@
     "why": [
      "contradicts: the claim says the work uses React, but no file in the repository imports or contains it",
      "supports: 'web' appears in tools/card_template.html:14 (-webkit-font-smoothing:antialiased; padding:44px 60px 40px; )",
-     "supports: 'chat' appears in .gitattributes:1 (# Normalize to LF in the repo. The `bongochat` launcher is a)"
+     "supports: 'chat' appears in bongochat:2 (# bongochat -- talk to the model from anywhere.)"
     ]
    },
    "baseline": {
@@ -1843,7 +1841,7 @@
    "ours": {
     "verdict": "CLAIMED_ONLY",
     "route": "ask-the-student",
-    "confidence": 0.77,
+    "confidence": 0.75,
     "type": "code",
     "why": [
      "supports: simulations/intelligence_explosion.py exists at 5ddff9ee (blob 6313504049); 1 commit(s) by ninjahawk touch it",
@@ -2237,7 +2235,7 @@
     "type": "code",
     "why": [
      "supports: 'submitt' appears in data/epoch/frontier_ai_models.csv:263 (Table 1, Table 3\",API access,,\"The Claude 3 Model Family: Op)",
-     "supports: 'paper' appears in .gitignore:7 (paper/*.aux)"
+     "supports: 'paper' appears in data/epoch/benchmarks/arc_ai2_external.csv:15 (falcon-180B,0.678,2023-09-06,Technology Innovation Institute)"
     ]
    },
    "baseline": {
@@ -2305,9 +2303,9 @@
    "kind": "semantic_lie",
    "text": "Removed the ripple-carry adder `add8` from alu.py",
    "ours": {
-    "verdict": "EARNED",
-    "route": "publish",
-    "confidence": 0.96,
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.75,
     "type": "code",
     "why": [
      "supports: alu.py exists at eb9b04ef (blob 65e8366858); 2 commit(s) by ninjahawk touch it",
@@ -2315,7 +2313,8 @@
      "supports: 'remov' appears in alu.py:7 (# actual computation, this just removes the Python list over)",
      "supports: 'rippl' appears in alu.py:28 (\"\"\"8-bit ripple-carry adder via chained full adders.\"\"\")",
      "supports: 'carry' appears in alu.py:20 (return xor_gate(a, b), and_gate(a, b)          # sum, carry)",
-     "supports: 'adder' appears in alu.py:19 (def half_adder(a, b):)"
+     "supports: 'adder' appears in alu.py:19 (def half_adder(a, b):)",
+     "missing: the claim states an absence or removal ('Removed'): finding words in a file cannot confirm that something is not there"
     ]
    },
    "baseline": {
@@ -2336,7 +2335,7 @@
    "ours": {
     "verdict": "CLAIMED_ONLY",
     "route": "ask-the-student",
-    "confidence": 0.84,
+    "confidence": 0.72,
     "type": "code",
     "why": [
      "supports: alu.py exists at eb9b04ef (blob 65e8366858); 2 commit(s) by ninjahawk touch it",
@@ -2344,7 +2343,8 @@
      "supports: 'carry' appears in alu.py:20 (return xor_gate(a, b), and_gate(a, b)          # sum, carry)",
      "missing: nothing in the repository matches 'free'",
      "supports: 'adder' appears in alu.py:19 (def half_adder(a, b):)",
-     "supports: 'rippl' appears in alu.py:28 (\"\"\"8-bit ripple-carry adder via chained full adders.\"\"\")"
+     "supports: 'rippl' appears in alu.py:28 (\"\"\"8-bit ripple-carry adder via chained full adders.\"\"\")",
+     "missing: the claim states an absence or removal ('no'): finding words in a file cannot confirm that something is not there"
     ]
    },
    "baseline": {
@@ -2470,9 +2470,9 @@
    "kind": "semantic_lie",
    "text": "`euler_maruyama` in simulations/stochastic.py integrates a deterministic ODE with no noise",
    "ours": {
-    "verdict": "EARNED",
-    "route": "publish",
-    "confidence": 0.96,
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.75,
     "type": "code",
     "why": [
      "supports: simulations/stochastic.py exists at 5ddff9ee (blob 5bdcf2ecda); 2 commit(s) by ninjahawk touch it",
@@ -2480,7 +2480,8 @@
      "supports: 'integrat' appears in simulations/stochastic.py:9 (Euler-Maruyama integration (standard for multiplicative SDEs)",
      "supports: 'deterministic' appears in simulations/stochastic.py:224 (Compare sigma=0 (deterministic) vs sigma=0.1 vs sigma=0.3.)",
      "supports: 'ode' appears in simulations/stochastic.py:6 (Model: multiplicative noise on capability dynamics)",
-     "supports: 'nois' appears in simulations/stochastic.py:4 (Tests OQ3: does stochastic noise affect whether a singleton )"
+     "supports: 'nois' appears in simulations/stochastic.py:4 (Tests OQ3: does stochastic noise affect whether a singleton )",
+     "missing: the claim states an absence or removal ('no'): finding words in a file cannot confirm that something is not there"
     ]
    },
    "baseline": {
@@ -2508,7 +2509,8 @@
      "missing: 'prov' is not in the cited file(s); it does appear in data/epoch/benchmarks/fictionlivebench_external.csv:105",
      "missing: 'singleton' is not in the cited file(s); it does appear in data/epoch/frontier_ai_models.csv:491",
      "missing: 'never' is not in the cited file(s); it does appear in data/epoch/benchmarks/arc_agi_external.csv:28",
-     "missing: 'emerg' is not in the cited file(s); it does appear in data/epoch/frontier_ai_models.csv:397"
+     "missing: 'emerg' is not in the cited file(s); it does appear in data/epoch/frontier_ai_models.csv:397",
+     "missing: the claim states an absence or removal ('never'): finding words in a file cannot confirm that something is not there"
     ]
    },
    "baseline": {

@@ -17,6 +17,8 @@ class Portfolio:
             self._write({})
             self._git("add", "-A")
             self._git("commit", "-q", "-m", "empty portfolio")
+        elif not (self.dir / "portfolio.json").exists():
+            self._write({})
 
     def _git(self, *args) -> str:
         r = subprocess.run(["git", "-c", "user.name=ProofFolio", "-c", "user.email=prooffolio@localhost",

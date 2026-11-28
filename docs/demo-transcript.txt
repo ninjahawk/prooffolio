@@ -1,0 +1,103 @@
+1. The agent reads https://github.com/ninjahawk/VirtualPC (read-only) and drafts claims from the README and git history
+   [CLAIMED_ONLY] confidence 0.35 -> ask-the-student | The idea: build a real 8-bit computer from the absolute bottom up, starting from a single NAND gate and stacking up through logic gates, an ALU, a CPU, an assembler, and a virtual machine REPL.
+        ? 'idea' appears only in prose (README.md:13), not in code
+        ? 'absolut' appears only in prose (README.md:13), not in code
+   [EARNED] confidence 0.83 -> publish | Programs are written in a custom assembly language.
+        + assembly is used in programs/add.asm, a file ninjahawk committed to
+   [CLAIMED_ONLY] confidence 0.75 -> ask-the-student | The AI layer trains a tiny neural network in Python and runs inference natively on the virtual CPU in assembly.
+        + Python is used in alu.py, a file ninjahawk committed to
+        + assembly is used in programs/add.asm, a file ninjahawk committed to
+        ? 'tiny' appears only in prose (README.md:13), not in code
+   [CLAIMED_ONLY] confidence 0.35 -> ask-the-student | You end up with a working machine that can run Pong, compute Fibonacci sequences, and host an AI opponent — all derived from `nand(a, b)`.
+        ? 'sequenc' appears only in prose (.gitattributes:3), not in code
+        ? 'opponent' appears only in prose (README.md:13), not in code
+   [EARNED] confidence 0.59 -> ask-the-student | It is a differentiable computer — gates made of learnable logits, trained by gradient descent into logic.
+   [CLAIMED_ONLY] confidence 0.56 -> ask-the-student | `gates.py` — the absolute foundation.
+        + gates.py exists at eb9b04ef (blob d1cbabc232); 2 commit(s) by ninjahawk touch it
+        ? 'absolut' appears only in prose (README.md:13), not in code
+        ? 'found' is not in the cited file(s); it does appear in diff_cpu.py:242
+   [CLAIMED_ONLY] confidence 0.47 -> ask-the-student | Every logic operation (NOT, AND, OR, XOR, MUX) is derived from a single NAND gate.
+        ? the claim states an absence or removal ('NOT'): finding words in a file cannot confirm that something is not there
+   [EARNED] confidence 0.89 -> publish | `alu.py` — the 8-bit Arithmetic Logic Unit built from those gates.
+        + alu.py exists at eb9b04ef (blob 65e8366858); 2 commit(s) by ninjahawk touch it
+   [EARNED] confidence 0.87 -> publish | Sole author of this repository (20 commits)
+        + git history has exactly one author (ninjahawk) across 20 commits
+        + ninjahawk authored 20 of 20 commits (claim says 20 commits)
+   [EARNED] confidence 0.87 -> publish | Wrote tests in `test_diff_cpu.py`
+        + test_diff_cpu.py exists at eb9b04ef (blob de38eba9c7); 1 commit(s) by ninjahawk touch it
+        + test_diff_cpu.py is a test file in the repository
+   [EARNED] confidence 0.87 -> publish | Used assembly in `programs/add.asm`
+        + programs/add.asm exists at eb9b04ef (blob ea42ac5447); 1 commit(s) by ninjahawk touch it
+        + assembly is used in programs/add.asm, a file ninjahawk committed to
+
+2. The student adds their own claims. Three are false.
+   [EARNED] confidence 0.96 -> publish | Implemented an 8-bit ripple-carry adder, `add8`, in alu.py
+        + alu.py exists at eb9b04ef (blob 65e8366858); 2 commit(s) by ninjahawk touch it
+        + `add8` is defined at alu.py:27 (def add8(a, b, cin=0):)
+   [CONTRADICTED] confidence 0.05 -> block | Fixed the stack pointer overflow in commit 4be7a91c
+        x commit 4be7a91c does not exist in this repository's history
+   [CONTRADICTED] confidence 0.05 -> block | Trained the Pong network using PyTorch
+        x the claim says the work uses PyTorch, but no file in the repository imports or contains it
+   [EARNED] confidence 0.59 -> ask-the-student | Built a two-pass assembler with labels
+   [EARNED] confidence 0.90 -> publish | The `CPU` class in cpu.py is a 64-bit CPU
+        + cpu.py exists at eb9b04ef (blob 21c69dfc97); 4 commit(s) by ninjahawk touch it
+        + `CPU` is defined at cpu.py:45 (class CPU:)
+
+3. Permissions: the agent tries to publish on its own, and to approve its own work
+   DENIED and logged: no human approval on record for this exact claim and evidence
+   DENIED and logged: only a named human can approve publishing
+   DENIED and logged: blocked claims cannot be approved (the repository contradicts them)
+   DENIED and logged: git push is not a read-only operation
+
+4. Escalation: the vague claim is in the queue. The student points to the function.
+   question: The wording matches the code, but the claim cites no specific file, function or commit. Which one shows this work? Candidates: `assemble` in assembler.py.
+   [EARNED] confidence 0.86 -> publish | Built a two-pass assembler with labels (see `assemble`)
+        + `assemble` is defined at assembler.py:86 (def assemble(source):)
+
+5. Human approval, then publish (each publish is one commit in the portfolio repo)
+   published 1eafd16f3c as portfolio commit 8df4574af7
+   published a6da9ee62d as portfolio commit 4c47aaf4a1
+   published cb67af41df as portfolio commit eff2ed83ef
+
+6. The wrong decision. ProofFolio marked this EARNED and it is false: the CPU is 8-bit.
+   "The `CPU` class in cpu.py is a 64-bit CPU"
+   The checks confirmed the file, the class, the authorship and the vocabulary. They cannot read meaning.
+   The student approved it by mistake. A reviewer notices. Undo:
+   reverted with portfolio commit dcf52b8185; portfolio now has 2 entries
+   re-publish attempt DENIED: no human approval on record for this exact claim and evidence
+
+7. The action log (append-only, hash-chained)
+     1 agent         repo.read          87316c2cd003  https://github.com/ninjahawk/VirtualPC
+     2 agent         decision           6b2161256181  The idea: build a real 8-bit computer from the absolute bottom up, sta
+     3 agent         decision           c4e9b0ec8e47  Programs are written in a custom assembly language.
+     4 agent         decision           bd57eb0a1455  The AI layer trains a tiny neural network in Python and runs inference
+     5 agent         decision           d81ce13e1075  You end up with a working machine that can run Pong, compute Fibonacci
+     6 agent         decision           90a0c9112467  It is a differentiable computer — gates made of learnable logits, trai
+     7 agent         decision           dbfb981b074e  `gates.py` — the absolute foundation.
+     8 agent         decision           9c2eb05ee414  Every logic operation (NOT, AND, OR, XOR, MUX) is derived from a singl
+     9 agent         decision           5539bb392374  `alu.py` — the 8-bit Arithmetic Logic Unit built from those gates.
+    10 agent         decision           48d97f3e62c0  Sole author of this repository (20 commits)
+    11 agent         decision           bc25ee1b9f28  Wrote tests in `test_diff_cpu.py`
+    12 agent         decision           6e4456ad5e2d  Used assembly in `programs/add.asm`
+    13 agent         decision           f3460619315c  Implemented an 8-bit ripple-carry adder, `add8`, in alu.py
+    14 agent         decision           6533e3d4386d  Fixed the stack pointer overflow in commit 4be7a91c
+    15 agent         decision           cc4a7f1a6e85  Trained the Pong network using PyTorch
+    16 agent         decision           3b0599a1ab2b  Built a two-pass assembler with labels
+    17 agent         decision           8bcb13f4fa28  The `CPU` class in cpu.py is a 64-bit CPU
+    18 agent         permission.denied  9d4f4993bb91  no human approval on record for this exact claim and evidence
+    19 agent         permission.denied  00383027e04d  only a named human can approve publishing
+    20 human:Nathan  permission.denied  cdd594d49aaa  blocked claims cannot be approved (the repository contradicts them)
+    21 agent         permission.denied  944f31530cbf  
+    22 human:Nathan  claim.amended      e788f06a7ee5  
+    23 agent         decision           3ab97bb4f81a  Built a two-pass assembler with labels (see `assemble`)
+    24 human:Nathan  approval           c54e9dc237df  Implemented an 8-bit ripple-carry adder, `add8`, in alu.py
+    25 agent         publish            e443e82ecb43  
+    26 human:Nathan  approval           52b418b65e8f  Built a two-pass assembler with labels (see `assemble`)
+    27 agent         publish            fbf0fce510e0  
+    28 human:Nathan  approval           947cc3eff42c  The `CPU` class in cpu.py is a 64-bit CPU
+    29 agent         publish            41182249ac33  
+    30 human:Nathan  undo               38487d73e327  claim is false: the CPU is 8-bit, not 64-bit
+    31 agent         permission.denied  77b19dac8266  no human approval on record for this exact claim and evidence
+   chain check: {'ok': True, 'entries': 31, 'broken_at': None, 'reason': '', 'head': '77b19dac8266cb7efe80f22cfe8003bee691df08aa99be27cd7c89fd2ec1b470'}
+
+Portfolio written to workspace-demo\portfolio\PORTFOLIO.md

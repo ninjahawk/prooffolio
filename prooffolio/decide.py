@@ -333,7 +333,11 @@ def score(evidence):
             parts["claim wording found in code"] = round(0.03 * min(len(weak), 3), 2)
         if missing:
             parts["unbacked parts"] = round(-0.12 * min(len(missing), 3), 2)
-    return round(max(0.0, min(0.99, sum(parts.values()))), 2), parts
+    total = sum(parts.values())
+    if missing and not contra and total > 0.75:
+        parts["cap while any part is unbacked"] = round(0.75 - total, 2)
+        total = 0.75
+    return round(max(0.0, min(0.99, total)), 2), parts
 
 
 def verdict_of(evidence) -> Verdict:
@@ -367,7 +371,7 @@ def gaps_of(evidence, ref, ctype, llm=None):
             gaps.append(KnowledgeGap("testing", "Add a tests/ folder with three tests for the function you are proudest of: "
                                      "one normal case, one edge case, one input that should fail.", "rule"))
     miss = [e.detail.split("'")[1] for e in evidence if e.check == "term" and e.status == "missing" and "'" in e.detail]
-    if miss and ctype in (ClaimType.CODE, ClaimType.SKILL):
+    if miss and ctype == ClaimType.SKILL:
         topic = " ".join(miss[:4])
         gaps.append(KnowledgeGap(topic, f"The code shows no trace of \"{topic}\". Either point to where it lives, or "
                                  f"implement the smallest version of it and commit it with a test.", "rule"))
@@ -398,7 +402,7 @@ def question_for(verdict, evidence, sugg):
             "commit or number, or attest it yourself (published marked SELF-ATTESTED).")
 
 
-NEG_RE = re.compile(r"(removed?|removing|deleted?|dropped|eliminated|never|no|not|without|none)|n't", re.I)
+NEG_RE = re.compile(r"\b(removed?|removing|deleted?|dropped|eliminated|never|no|not|without|none)\b|n't\b", re.I)
 
 
 def model_review(repo, text, ev, llm):
