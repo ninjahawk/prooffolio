@@ -38,10 +38,12 @@ def main(argv=None):
     c.add_argument("source")
     c.add_argument("claims", nargs="+")
     c.add_argument("--student")
+    c.add_argument("--course", help="local folder of course files (weaker evidence: attest-only)")
     c.add_argument("--json", action="store_true")
     a = sub.add_parser("analyze", help="draft claims from a repository and check each one")
     a.add_argument("source")
     a.add_argument("--student")
+    a.add_argument("--course", help="local folder of course files (weaker evidence: attest-only)")
     a.add_argument("--workspace", default="workspace")
     a.add_argument("--llm", action="store_true")
     l = sub.add_parser("log", help="verify the hash chain of the action log")
@@ -60,7 +62,11 @@ def main(argv=None):
             pass
     elif args.cmd == "check":
         repo = ReadOnlyRepo.open(args.source)
-        ds = [decide(repo, t, args.student) for t in args.claims]
+        course = None
+        if args.course:
+            from .course import CourseFiles
+            course = CourseFiles(args.course)
+        ds = [decide(repo, t, args.student, course=course) for t in args.claims]
         if args.json:
             print(json.dumps([d.to_dict() for d in ds], indent=1))
         else:
@@ -69,7 +75,7 @@ def main(argv=None):
                 _print(d)
     elif args.cmd == "analyze":
         sess = Session(args.workspace, get_llm(args.llm))
-        for d in sess.analyze(args.source, args.student):
+        for d in sess.analyze(args.source, args.student, course=args.course):
             _print(d)
         v = sess.view()["counts"]
         print(f"\n{v}  (nothing was published: publishing needs a human approval in the UI)")

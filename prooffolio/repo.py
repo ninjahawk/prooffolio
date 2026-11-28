@@ -20,6 +20,9 @@ TEST_RE = re.compile(r"(^|/)(tests?|__tests__|spec)/|(^|/)test_[^/]+$|_test\.[A-
 BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".mp4", ".zip", ".pdf", ".bin", ".ico", ".woff", ".woff2", ".pt", ".gz"}
 
 
+BLOB_RE = re.compile(r"[A-Za-z0-9+/=]{120,}")
+
+
 class PermissionDenied(Exception):
     pass
 
@@ -234,6 +237,8 @@ class ReadOnlyRepo:
                     continue
                 if len(parts[2]) > 200 and " " not in parts[2][:200]:
                     continue                      # one long unbroken line: embedded data, not text
+                if BLOB_RE.search(parts[2]):
+                    continue                      # base64 payload (a notebook image output): letters, not words
                 hits.append((path, int(parts[1]) if parts[1].isdigit() else 0, parts[2][:240].strip()))
         return hits
 

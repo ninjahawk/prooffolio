@@ -34,7 +34,7 @@ class Portfolio:
     def _write(self, entries: dict):
         (self.dir / "portfolio.json").write_text(json.dumps(entries, indent=2, sort_keys=True), encoding="utf-8")
         lines = ["# Portfolio", "", "Every line below was checked against the repository it cites. VERIFIED means the "
-                 "evidence is in git. SELF-ATTESTED means the student vouches for it and the repo does not show it.", ""]
+                 "evidence is in git. SELF-ATTESTED means the student vouches for it and the repo does not show it (a course file may be pinned by hash).", ""]
         for e in entries.values():
             lines.append(f"- **[{e['badge']}]** {e['text']}")
             lines.append(f"  - source: {e['repo']} @ `{e['rev'][:10]}` | approved by {e['approved_by']}")
@@ -47,7 +47,9 @@ class Portfolio:
         entries[decision.claim_id] = {
             "text": decision.text, "badge": "SELF-ATTESTED" if decision.attested_by else BADGE[decision.verdict.value],
             "repo": decision.repo, "rev": decision.rev, "approved_by": approved_by, "digest": decision.digest(),
-            "evidence": [e.detail for e in decision.evidence if e.status == "supports" and e.strength == "strong"],
+            "evidence": [e.detail for e in decision.evidence if e.status == "supports" and e.strength == "strong"]
+            + sorted({f"course file {e.pointer['path']} sha256 {e.pointer['sha256']} (authorship attested by the student, "
+                      "not verified)" for e in decision.evidence if e.check == "course-file" and decision.attested_by}),
         }
         self._write(entries)
         self._git("add", "-A")

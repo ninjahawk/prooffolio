@@ -330,5 +330,128 @@ class TestAccountability(Base):
             srv.server_close()
 
 
+class TestCourseFiles(Base):
+    """Course files are a second evidence source with no commit history: attest-only, never EARNED."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        from prooffolio.course import CourseFiles
+        c = cls.tmp / "course"
+        (c / "hw3").mkdir(parents=True)
+        (c / "lab2").mkdir()
+        (c / "hw3" / "pendulum.py").write_text("def verlet_step(x, v, dt):\n    return x + v * dt, v\n")
+        (c / "lab2" / "report.md").write_text("# Lab 2\nWe measured the spectrum with a Fourier transform.\n")
+        (c / "lab2" / "analysis.ipynb").write_text(json.dumps({"cells": [
+            {"cell_type": "code", "source": ["import os\n", "bootstrap_ci = resample(data)\n"], "outputs": []}]}))
+        (c / "lab2" / "photo.png").write_bytes(b"\x89PNG not text")
+        (cls.tmp / "secret.txt").write_text("outside the course folder")
+        cls.cdir = c
+        cls.course = CourseFiles(str(c))
+
+    def dc(self, text):
+        return decide(self.repo, text, "Ada Student", course=self.course)
+
+    def test_file_only_in_course_folder_escalates_with_pinned_hash(self):
+        text = "Implemented `verlet_step` in hw3/pendulum.py"
+        self.assertEqual(self.d(text).route, Route.BLOCK)                 # the repo alone: no such file
+        d = self.dc(text)
+        self.assertEqual((d.verdict, d.route), (Verdict.CLAIMED_ONLY, Route.ASK))
+        ptr = [e.pointer for e in d.evidence if e.check == "course-file"]
+        self.assertEqual({p["path"] for p in ptr}, {"hw3/pendulum.py"})
+        self.assertEqual(ptr[0]["sha256"], self.course.files["hw3/pendulum.py"])
+        self.assertIn("attest", d.question)
+
+    def test_fail_course_files_never_earn_or_unlock_publish(self):
+        for text in ["Implemented `verlet_step` in hw3/pendulum.py", "Measured a spectrum with a Fourier transform",
+                     "Computed a bootstrap_ci in lab2/analysis.ipynb", "Wrote lab2/report.md"]:
+            d = self.dc(text)
+            self.assertNotEqual(d.verdict, Verdict.EARNED, text)
+            self.assertNotEqual(d.route, Route.PUBLISH, text)
+            self.assertFalse([e for e in d.evidence if e.check == "course-file" and e.status == "supports"], text)
+
+    def test_fail_course_files_do_not_soften_repo_contradictions(self):
+        for text in ["Fixed the integrator in commit 9f8e7d6c5b", "Sole author of this repository",
+                     "Implemented `verlet_step` in sim.py"]:
+            self.assertEqual(self.dc(text).route, self.d(text).route, text)
+        self.assertEqual(self.dc("Fixed the integrator in commit 9f8e7d6c5b").route, Route.BLOCK)
+
+    def test_repo_backed_claims_are_unchanged_by_a_course_folder(self):
+        for text in ["Implemented `rk4_step` in sim.py", "Implemented a Runge-Kutta integrator"]:
+            a, b = self.d(text), self.dc(text)
+            self.assertEqual((a.verdict, a.route, a.confidence), (b.verdict, b.route, b.confidence), text)
+
+    def test_fail_reads_outside_the_course_folder_are_refused_and_logged(self):
+        from prooffolio.course import CourseFiles
+        led = Ledger(Path(tempfile.mkdtemp(prefix="ws-", dir=self.tmp)) / "ledger.jsonl")
+        c = CourseFiles(str(self.cdir), led)
+        self.assertIsNone(c.find_path("../secret.txt"))
+        self.assertNotIn("lab2/photo.png", c.files)                       # not a text file: never read
+        with self.assertRaises(PermissionDenied):
+            c.read("../secret.txt")
+        self.assertEqual(led.entries()[-1]["action"], "permission.denied")
+        with self.assertRaises(RepoError):
+            CourseFiles(str(self.tmp / "no-such-folder"))
+
+    def test_attested_course_claim_publishes_self_attested_with_hash_and_undoes(self):
+        ws = Path(tempfile.mkdtemp(prefix="ws-", dir=self.tmp))
+        s = Session(ws)
+        s.analyze(str(self.path), "Ada Student", draft=False, course=str(self.cdir))
+        log = [e for e in s.ledger.entries() if e["action"] == "course.read"]
+        self.assertEqual(log[0]["data"]["manifest_sha256"], self.course.manifest)
+        d = s.add_claim("Implemented `verlet_step` in hw3/pendulum.py")
+        with self.assertRaises(PermissionDenied):
+            s.approve(d.claim_id, "human:Ada")                            # not before the student vouches for the file
+        s.respond(d.claim_id, "attest", "", "Ada")
+        s.approve(d.claim_id, "human:Ada")
+        s.publish(d.claim_id)
+        entry = s.portfolio.entries()[d.claim_id]
+        self.assertEqual(entry["badge"], "SELF-ATTESTED")
+        self.assertTrue(any(self.course.files["hw3/pendulum.py"] in x for x in entry["evidence"]))
+        s2 = Session(ws)                                                  # the course folder survives a restart
+        self.assertEqual(s2.add_claim("Wrote lab2/report.md").route, Route.ASK)
+        s.undo(d.claim_id, "Ada", "wrong file")
+        self.assertNotIn(d.claim_id, s.portfolio.entries())
+        self.assertTrue(s.ledger.verify()["ok"])
+
+    def test_fail_edited_course_file_no_longer_matches_the_approved_decision(self):
+        from prooffolio.course import CourseFiles
+        c = self.tmp / "course-edit"
+        c.mkdir()
+        (c / "essay.md").write_text("I derived the Lagrangian of a double pendulum.\n")
+        before = decide(self.repo, "Derived the Lagrangian in essay.md", "Ada Student", course=CourseFiles(str(c)))
+        (c / "essay.md").write_text("Someone else derived the Lagrangian of a double pendulum.\n")
+        after = decide(self.repo, "Derived the Lagrangian in essay.md", "Ada Student", course=CourseFiles(str(c)))
+        self.assertEqual(before.claim_id, after.claim_id)
+        self.assertNotEqual(before.digest(), after.digest())
+
+    def test_fail_bad_course_folder_leaves_the_session_untouched(self):
+        s = self.session()
+        d = s.add_claim("Implemented `rk4_step` in sim.py")
+        with self.assertRaises(RepoError):
+            s.analyze(str(self.path), "Ada Student", draft=False, course=str(self.tmp / "nope"))
+        self.assertIn(d.claim_id, s.claims)
+
+
+class TestEmbeddedData(unittest.TestCase):
+    def test_fail_words_inside_notebook_image_data_are_not_evidence(self):
+        tmp = Path(tempfile.mkdtemp(prefix="prooffolio-blob-"))
+        try:
+            r = tmp / "nb"
+            r.mkdir()
+            git(r, ADA, "init", "-q", "-b", "main")
+            blob = "iVBORw0KGgo" + "AAAAkalmanAAAA" * 20
+            (r / "plot.ipynb").write_text(json.dumps({"cells": [{"cell_type": "code", "source": ["x = 1"], "outputs": [
+                {"data": {"image/png": blob}}]}]}, indent=1))
+            git(r, ADA, "add", "-A")
+            git(r, ADA, "commit", "-q", "-m", "notebook")
+            repo = ReadOnlyRepo.open(str(r))
+            self.assertEqual(repo.grep("kalman", fixed=True), [])
+            d = decide(repo, "Implemented a Kalman filter", "Ada Student")
+            self.assertNotEqual(d.verdict, Verdict.EARNED)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

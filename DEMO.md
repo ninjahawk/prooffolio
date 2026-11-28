@@ -22,5 +22,10 @@ Everything below was run end to end by `python demo.py`; its output is in `docs/
 | 2:40 | Open "Action log". Scroll: decisions, denials, approval, publish, undo. Point at "log chain intact". | "Every step is in an append-only log where each entry carries the hash of the one before. Edit any line and the chain check names the entry." |
 | 2:50 | Show the results table in the README. | "On 74 labeled claims: 96 percent precision on EARNED, all 32 seeded false claims stopped. The same task given to a language model alone: 63 percent, and 12 false claims published. The adversarial failures are in EVAL.md." |
 
+Optional 15 seconds if there is room (after 1:55): put `examples/course` in the "course files folder" box before
+Analyze, enter ``Implemented `verlet_step` in hw3/pendulum.py``, and say: "This file is homework, not in the repo. A
+folder has no history, so it can never be VERIFIED. I can attest it, and it is published as SELF-ATTESTED with the
+file hash pinned."
+
 If the recording runs long, drop the micrograd step and say "it runs on any public repository URL" while typing the
 VirtualPC one.

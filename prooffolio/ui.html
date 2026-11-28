@@ -26,7 +26,7 @@ ul.ev{margin:6px 0 0;padding-left:0;list-style:none}ul.ev li{padding:2px 0 2px 2
 ul.ev li:before{position:absolute;left:0;font-weight:700}li.supports:before{content:"+";color:var(--ok)}li.contradicts:before{content:"x";color:var(--no)}
 li.missing:before{content:"?";color:var(--ask)}li.info:before{content:"i";color:var(--mute)}
 .mute{color:var(--mute);font-size:13px}.err{background:var(--nobg);color:var(--no);padding:8px 12px;border-radius:6px;margin:8px 0;display:none}
-table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}td:nth-child(5){overflow-wrap:anywhere;word-break:break-word}
 code{background:#eceae4;padding:1px 4px;border-radius:3px;font-size:12.5px}.stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .gap{border-left:3px solid var(--accent);padding:4px 10px;margin:6px 0;background:#f1f4f8;font-size:13.5px}
 </style></head><body>
@@ -34,6 +34,7 @@ code{background:#eceae4;padding:1px 4px;border-radius:3px;font-size:12.5px}.stat
 <main>
 <div class="bar"><input id="src" type="text" placeholder="https://github.com/owner/repo  (any public repository)">
 <input id="student" type="text" style="max-width:190px;flex:0 1 190px" placeholder="git author (optional)">
+<input id="course" type="text" style="max-width:230px;flex:0 1 230px" title="Optional. A folder on this computer with homework, lab reports or notebooks. Read-only. Course files have no commit history, so they can back a self-attested claim but never a VERIFIED one." placeholder="course files folder (optional)">
 <button id="go" onclick="analyze()">Analyze</button></div>
 <div class="bar"><input id="claim" type="text" placeholder='Type any claim about this repo, e.g. "Implemented an RK4 integrator in sim.py"'>
 <button class="ghost" onclick="post('/api/claim',{text:$('claim').value}).then(()=>$('claim').value='')">Check claim</button>
@@ -44,13 +45,13 @@ code{background:#eceae4;padding:1px 4px;border-radius:3px;font-size:12.5px}.stat
 <div id="view"></div>
 </main>
 <script>
-const $=id=>document.getElementById(id);let S=null,T='all';
+const $=id=>document.getElementById(id);let S=null,T=['queue','all','port','log'].includes(location.hash.slice(1))?location.hash.slice(1):'all';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function err(m){const e=$('err');e.textContent=m||'';e.style.display=m?'block':'none'}
 async function post(u,b){err('');b.human=$('human').value;const r=await fetch(u,{method:'POST',body:JSON.stringify(b)});const j=await r.json();
  if(j.error){err(j.error);if(j.state){S=j.state;render()}return}S=j;render()}
 async function analyze(){const g=$('go');g.disabled=true;g.textContent='Reading repository...';
- try{await post('/api/analyze',{source:$('src').value,student:$('student').value});T='queue'}finally{g.disabled=false;g.textContent='Analyze';render()}}
+ try{await post('/api/analyze',{source:$('src').value,student:$('student').value,course:$('course').value});T='queue'}finally{g.disabled=false;g.textContent='Analyze';render()}}
 function tab(t){T=t;render()}
 function need(){if(!$('human').value.trim()){err('Type your name first: approvals are recorded under a human name.');$('human').focus();return true}return false}
 function act(id,kind){if(need())return;let v='';if(kind=='pointer'){v=prompt('File, function or commit that shows this work:');if(!v)return}
@@ -76,7 +77,7 @@ function card(c){const st=c.status;let btn='';
  ${c.evidence.map(e=>`<li class="${e.status}">${esc(e.detail)} <span class="mute">[${e.check}${e.strength?', '+e.strength:''}]</span></li>`).join('')}</ul>
  <div class="mute">type rule: ${esc(c.type_rule)} | score: ${parts} | pinned commit <code>${c.rev.slice(0,10)}</code> | student <code>${esc(c.student)}</code></div></details></div>`}
 function render(){if(!S)return;['queue','all','port','log'].forEach(t=>$('t-'+t).className=t==T?'on':'');
- const m=S.meta;$('meta').innerHTML=m.source?`Repository <code>${esc(m.source)}</code> at <code>${m.rev.slice(0,10)}</code>, student <code>${esc(m.student)}</code>. Access: read-only. Model: ${S.llm?esc(S.llm)+' (drafting and wording only)':'none (rules only)'}.`:'No repository yet. Paste a public GitHub URL above.';
+ const m=S.meta;$('meta').innerHTML=m.source?`Repository <code>${esc(m.source)}</code> at <code>${m.rev.slice(0,10)}</code>, student <code>${esc(m.student)}</code>. Access: read-only.${m.course?` Course files: ${S.course_files} text files in <code>${esc(m.course)}</code> (read-only, attest-only evidence).`:''} Model: ${S.llm?esc(S.llm)+' (drafting and wording only)':'none (rules only)'}.`:'No repository yet. Paste a public GitHub URL above.';
  const q=S.claims.filter(c=>c.route=='ask-the-student'&&c.status=='open');
  $('stat').innerHTML=`<span class="b EARNED">${S.counts.EARNED} earned</span><span class="b CLAIMED_ONLY">${S.counts.CLAIMED_ONLY} claimed only</span><span class="b CONTRADICTED">${S.counts.CONTRADICTED} contradicted</span><span class="b t">${q.length} waiting for you</span><span class="b ${S.chain.ok?'EARNED':'CONTRADICTED'}">log chain ${S.chain.ok?'intact':'BROKEN at '+S.chain.broken_at} (${S.chain.entries} entries)</span>`;
  let h='';
@@ -86,5 +87,5 @@ function render(){if(!S)return;['queue','all','port','log'].forEach(t=>$('t-'+t)
   h+='<p class="mute">Each publish is one git commit in the portfolio folder; undo is a revert commit. <a href="/portfolio.md" target="_blank">PORTFOLIO.md</a></p>'}
  if(T=='log')h='<table><tr><th>#</th><th>time</th><th>actor</th><th>action</th><th>data</th><th>hash</th></tr>'+S.ledger.slice().reverse().map(e=>`<tr><td>${e.seq}</td><td>${e.ts.slice(11,19)}</td><td>${esc(e.actor)}</td><td><b>${e.action}</b></td><td>${esc(JSON.stringify(e.data).slice(0,260))}</td><td><code>${e.hash.slice(0,10)}</code></td></tr>`).join('')+'</table>';
  $('view').innerHTML=h}
-fetch('/api/state').then(r=>r.json()).then(j=>{S=j;if(j.meta.source)$('src').value=j.meta.source;render()});
+fetch('/api/state').then(r=>r.json()).then(j=>{S=j;if(j.meta.source)$('src').value=j.meta.source;if(j.meta.course)$('course').value=j.meta.course;render()});
 </script></body></html>

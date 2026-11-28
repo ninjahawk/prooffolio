@@ -25,7 +25,7 @@ Other entry points:
 ```bash
 python -m prooffolio check https://github.com/karpathy/micrograd "Wrote the neural net library in Rust"
 python demo.py                               # scripted full workflow, including a wrong decision and its undo
-python -m unittest discover -s tests -v      # 31 tests, 17 of them failure-oriented
+python -m unittest discover -s tests -v      # 40 tests, 23 of them failure-oriented
 python eval/run_eval.py                      # reproduces EVAL.md (the deterministic side takes about 10 seconds)
 python -m prooffolio serve --llm             # optional: local model via Ollama (ollama pull qwen3:4b)
 ```
@@ -81,6 +81,13 @@ the queue with the question "which file shows this?" and a list of candidates.
   the repository is ever run. Only `https://github.com/<owner>/<repo>` URLs or local folders are accepted. Approving
   and undoing require a named human. The agent can call publish, but publish succeeds only if the log holds a human
   approval for exactly this claim and evidence (matched by digest), newer than any undo.
+- **Course files (optional second source).** A local folder of homework, lab reports or notebooks can be given
+  next to the repository (`--course <folder>` or the field in the UI). It is read-only, limited to text files inside
+  the folder, and nothing in it is run. A folder has no commit history, so nobody can check who wrote a file in it.
+  The rule that follows: a course file can never make a claim EARNED and never unlocks publishing. It turns "no such
+  file" into an escalation that names the exact file and its SHA-256; if the student attests the file is their own
+  work, the claim publishes as SELF-ATTESTED with the hash pinned. A claim that names a repository file is still
+  held to that file. The log records one manifest hash over every course file the agent read.
 - **Confidence thresholds.** Publish needs verdict EARNED and confidence at least 0.80 (`model.PUBLISH_THRESHOLD`).
   CONTRADICTED is always blocked. Everything else is escalated.
 - **Human escalation.** The escalation queue shows each open question with its evidence. The student can point to a
@@ -117,6 +124,8 @@ default. That weakness is real, and it is why approval is human and undo exists.
 - It does not run code. A test count or a benchmark score is EARNED only if a committed file records it.
 - Git authorship can be forged, and code pasted in from elsewhere looks like the student's own unless the folder
   carries its own license file.
+- Course files prove that a file with these contents exists, not who wrote it. That is why they are attest-only.
+  PDFs, Word files and images in a course folder are skipped (text files only).
 - Approval is by typed name on a local page. There is no login. It is built for one student at their own machine.
 - Word matching is English-only and literal, so true claims phrased in words the code does not use are escalated
   (8 of 34 in the evaluation). The cost is one click by the student.
@@ -128,11 +137,13 @@ prooffolio/model.py      typed decisions and the publish threshold
 prooffolio/repo.py       read-only repository access (the permission boundary)
 prooffolio/extract.py    claim parsing and the ClaimType rules
 prooffolio/decide.py     evidence checks, verdict, confidence, route, knowledge gaps, veto-only model review
+prooffolio/course.py     course files: read-only second evidence source, attest-only
 prooffolio/ledger.py     hash-chained action log
 prooffolio/portfolio.py  publish and undo as git commits
 prooffolio/app.py        workflow: draft, escalate, approve, publish, undo
 prooffolio/server.py     local web UI (ui.html)
-tests/                   31 tests on a generated two-author repository
+tests/                   40 tests on a generated two-author repository
+examples/course/         a tiny course folder to try `--course` with
 eval/                    labeled claims, runner, results
 demo.py                  scripted end-to-end run; transcript in docs/demo-transcript.txt
 ```

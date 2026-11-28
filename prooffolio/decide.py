@@ -5,7 +5,8 @@
 3. Confidence->Route structured additive score with fixed thresholds (this file)
 4. KnowledgeGap     rule template, optionally reworded by an LLM and labeled as such (this file)
 
-Invariant: no model output can make a claim eligible to publish. A model may only suggest extra
+Invariants: course files (no commit history) can never make a claim EARNED; and
+no model output can make a claim eligible to publish. A model may only suggest extra
 search words, and evidence found through a suggested word is capped at "weak".
 """
 from __future__ import annotations
@@ -393,8 +394,11 @@ def question_for(verdict, evidence, sugg):
         return f"Blocked: {why}. Reword the claim so it matches the repository."
     miss = [e.detail for e in evidence if e.status == "missing"]
     if miss:
-        return ("Not backed yet: " + "; ".join(miss[:3]) + ". Point to a file, function or commit that shows it, "
-                "or attest it yourself (it would then be published marked SELF-ATTESTED).")
+        course = sorted({e.pointer["path"] for e in evidence if e.check == "course-file"})
+        return ("Not backed yet: " + "; ".join(m.rstrip(".") for m in miss[:3]) + ". Point to a file, function or "
+                "commit that shows it, or attest it yourself (it would then be published marked SELF-ATTESTED"
+                + (f", with the hash of {', '.join(course[:3])} pinned as the file you vouch is your own work)."
+                   if course else ")."))
     if verdict == Verdict.EARNED:
         return ("The wording matches the code, but the claim cites no specific file, function or commit. "
                 "Which one shows this work?" + (f" Candidates: {'; '.join(sugg)}." if sugg else ""))
@@ -428,7 +432,8 @@ def model_review(repo, text, ev, llm):
         return None
 
 
-def decide(repo: ReadOnlyRepo, text: str, student: str | None = None, llm=None, origin: str = "student") -> Decision:
+def decide(repo: ReadOnlyRepo, text: str, student: str | None = None, llm=None, origin: str = "student",
+           course=None) -> Decision:
     student = student or repo.default_student
     text = " ".join(text.split())
     ref: Referents = extract(text)
@@ -468,6 +473,10 @@ def decide(repo: ReadOnlyRepo, text: str, student: str | None = None, llm=None, 
     if neg:
         ev.append(_mis("negation", f"the claim states an absence or removal ('{neg.group(0)}'): finding words in a "
                        "file cannot confirm that something is not there"))
+    if course is not None:
+        # Second evidence source. It can only replace an unbacked item with a pinned, attestable one (see course.py).
+        from .course import apply_course
+        ev = apply_course(course, ev)
     v = verdict_of(ev)
     conf, parts = score(ev)
     route = route_of(v, conf)

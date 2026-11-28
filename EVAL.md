@@ -138,7 +138,7 @@ and undo.
 
 ## Testing evidence
 
-`python -m unittest discover -s tests -v`: 31 tests, all passing, 17 failure-oriented (`test_fail_*`). They build a
+`python -m unittest discover -s tests -v`: 40 tests, all passing, 23 failure-oriented (`test_fail_*`). They build a
 small two-author repository with a deleted file, a vendored folder and a results file, and cover:
 
 | area | failure-oriented tests |
@@ -147,9 +147,16 @@ small two-author repository with a deleted file, a vendored folder and a results
 | model safety | a lying model cannot unlock publish; the reviewer can veto and cannot rescue |
 | permissions | git write commands refused and logged; non-GitHub and injected URLs rejected; the agent cannot publish or approve; blocked and unanswered claims cannot be approved |
 | log | an edited log entry is detected at the right position |
+| course files | a course file never yields EARNED or publish; it does not soften a contradiction from the repository; reads outside the folder are refused and logged; an edited course file no longer matches the approved decision; a bad folder leaves the session untouched |
+| embedded data | a word that only occurs inside a notebook's base64 image output is not evidence |
 
 Plus: typed decisions, escalation answers (pointer, attest), publish then undo, state surviving a restart, and the web
 API end to end.
+
+Course files and the embedded-data filter were added after the evaluation (2026-11-27, late). The evaluation does
+not use a course folder, and re-running `python eval/run_eval.py` after both changes gives the same numbers and the
+same decisions as above. The filter was found by looking at the micrograd run in a browser: words were being
+matched inside the base64 image data of `demo.ipynb`.
 
 ## Unseen input
 

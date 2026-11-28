@@ -43,7 +43,8 @@ def make_server(session: Session, port: int = 8765) -> ThreadingHTTPServer:
                 human = (q.get("human") or "").strip()
                 with lock:
                     if self.path == "/api/analyze":
-                        session.analyze(q["source"], q.get("student") or None, q.get("rev") or None)
+                        session.analyze(q["source"], q.get("student") or None, q.get("rev") or None,
+                                    course=q.get("course") or None)
                     elif self.path == "/api/claim":
                         session.add_claim(q["text"])
                     elif self.path == "/api/respond":

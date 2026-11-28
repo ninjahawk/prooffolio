@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from .course import CourseFiles
 from .decide import decide, detect_tech
 from .extract import TECH
 from .ledger import Ledger
@@ -77,8 +78,9 @@ class Session:
         self.portfolio = Portfolio(self.ws / "portfolio")
         self.llm = llm
         self.repo = None
+        self.course = None
         self.claims: dict = {}
-        self.meta = {"source": "", "rev": "", "student": "", "publishes": {}}
+        self.meta = {"source": "", "rev": "", "student": "", "publishes": {}, "course": ""}
         sp = self.ws / "state.json"
         if sp.exists():
             st = json.loads(sp.read_text(encoding="utf-8"))
@@ -89,6 +91,11 @@ class Session:
                     self.repo = ReadOnlyRepo.open(self.meta["source"], self.meta["rev"], self.ledger)
                 except Exception:
                     self.repo = None
+            if self.meta.get("course"):
+                try:
+                    self.course = CourseFiles(self.meta["course"], self.ledger)
+                except Exception:
+                    self.course = None
 
     def _save(self):
         (self.ws / "state.json").write_text(json.dumps(
@@ -105,14 +112,24 @@ class Session:
         raise PermissionDenied(why)
 
     # ---- steps ---------------------------------------------------------------------------
-    def analyze(self, source: str, student: str | None = None, rev: str | None = None, draft: bool = True) -> list:
+    def analyze(self, source: str, student: str | None = None, rev: str | None = None, draft: bool = True,
+                course: str | None = None) -> list:
+        new_course = CourseFiles(course, self.ledger) if course and course.strip() else None   # fail before any state changes
         self.repo = ReadOnlyRepo.open(source, rev, self.ledger)
+        self.course = new_course
         student = student or self.repo.default_student
-        self.meta.update(source=self.repo.source, rev=self.repo.rev, student=student)
+        self.meta.update(source=self.repo.source, rev=self.repo.rev, student=student,
+                         course=str(self.course.root) if self.course else "")
         self.claims = {}
         self.ledger.append("agent", "repo.read", {"source": self.repo.source, "rev": self.repo.rev, "student": student,
                                                   "access": "read-only bare clone; no code executed",
                                                   "commits": len(self.repo.commits), "files": len(self.repo.files)})
+        if self.course is not None:
+            self.ledger.append("agent", "course.read", {
+                "folder": str(self.course.root), "files": len(self.course.files), "skipped": self.course.skipped,
+                "manifest_sha256": self.course.manifest,
+                "access": "read-only, text files inside the folder only; nothing executed",
+                "weight": "no commit history: can back a self-attested claim, never an EARNED one"})
         if draft:
             drafts = draft_rule(self.repo, student)
             if self.llm is not None:
@@ -125,7 +142,7 @@ class Session:
     def add_claim(self, text: str, origin: str = "student", save: bool = True) -> Decision:
         if self.repo is None:
             raise ValueError("analyze a repository first")
-        d = decide(self.repo, text, self.meta["student"], self.llm, origin)
+        d = decide(self.repo, text, self.meta["student"], self.llm, origin, course=self.course)
         self.claims[d.claim_id] = d
         self._log_decision(d)
         if save:
@@ -156,7 +173,7 @@ class Session:
             else:
                 new_text = v
             del self.claims[claim_id]
-            new = decide(self.repo, new_text, self.meta["student"], self.llm, d.origin)
+            new = decide(self.repo, new_text, self.meta["student"], self.llm, d.origin, course=self.course)
             self.claims[new.claim_id] = new
             self.ledger.append(actor, "claim.amended", {"old": claim_id, "new": new.claim_id, "kind": kind, "value": value})
             self._log_decision(new)
@@ -214,7 +231,7 @@ class Session:
     def view(self) -> dict:
         order = {Route.ASK: 0, Route.PUBLISH: 1, Route.BLOCK: 2}
         cl = sorted(self.claims.values(), key=lambda d: (order[d.route], -d.confidence))
-        return {"meta": self.meta, "claims": [c.to_dict() for c in cl], "portfolio": self.portfolio.entries(),
+        return {"meta": self.meta, "course_files": len(self.course.files) if self.course else 0, "claims": [c.to_dict() for c in cl], "portfolio": self.portfolio.entries(),
                 "ledger": self.ledger.entries()[-200:], "chain": self.ledger.verify(),
                 "llm": self.llm.model if self.llm else None,
                 "counts": {v.value: sum(1 for c in cl if c.verdict == v) for v in Verdict}}
