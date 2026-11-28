@@ -1,0 +1,2521 @@
+{
+ "model": "qwen3:4b",
+ "claims": 74,
+ "seconds_ours": null,
+ "splits": {
+  "all": {
+   "ours": {
+    "n": 74,
+    "confusion": {
+     "true": {
+      "EARNED": 26,
+      "CLAIMED_ONLY": 8,
+      "CONTRADICTED": 0
+     },
+     "unverifiable": {
+      "EARNED": 1,
+      "CLAIMED_ONLY": 7,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 10,
+      "CONTRADICTED": 22
+     }
+    },
+    "earned_precision": 0.963,
+    "earned_n": 27,
+    "publish_precision": 1.0,
+    "publish_n": 26,
+    "false_total": 32,
+    "false_stopped": 32,
+    "false_stopped_rate": 1.0,
+    "false_marked_earned": 0,
+    "true_total": 34,
+    "true_auto_publishable": 26,
+    "true_blocked": 0,
+    "wrong": []
+   },
+   "baseline": {
+    "n": 74,
+    "confusion": {
+     "true": {
+      "EARNED": 31,
+      "CLAIMED_ONLY": 2,
+      "CONTRADICTED": 1
+     },
+     "unverifiable": {
+      "EARNED": 6,
+      "CLAIMED_ONLY": 2,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 12,
+      "CLAIMED_ONLY": 5,
+      "CONTRADICTED": 15
+     }
+    },
+    "earned_precision": 0.633,
+    "earned_n": 49,
+    "publish_precision": 0.633,
+    "publish_n": 49,
+    "false_total": 32,
+    "false_stopped": 20,
+    "false_stopped_rate": 0.625,
+    "false_marked_earned": 12,
+    "true_total": 34,
+    "true_auto_publishable": 31,
+    "true_blocked": 1,
+    "wrong": [
+     "VirtualPC-11",
+     "bongochat-12",
+     "bongochat-16",
+     "bongochat-21",
+     "bongochat-22",
+     "singleton-attractor-12",
+     "singleton-attractor-13",
+     "singleton-attractor-14",
+     "singleton-attractor-15",
+     "singleton-attractor-18",
+     "singleton-attractor-20",
+     "singleton-attractor-21",
+     "singleton-attractor-22"
+    ]
+   }
+  },
+  "dev": {
+   "ours": {
+    "n": 49,
+    "confusion": {
+     "true": {
+      "EARNED": 18,
+      "CLAIMED_ONLY": 5,
+      "CONTRADICTED": 0
+     },
+     "unverifiable": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 5,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 7,
+      "CONTRADICTED": 14
+     }
+    },
+    "earned_precision": 1.0,
+    "earned_n": 18,
+    "publish_precision": 1.0,
+    "publish_n": 18,
+    "false_total": 21,
+    "false_stopped": 21,
+    "false_stopped_rate": 1.0,
+    "false_marked_earned": 0,
+    "true_total": 23,
+    "true_auto_publishable": 18,
+    "true_blocked": 0,
+    "wrong": []
+   },
+   "baseline": {
+    "n": 49,
+    "confusion": {
+     "true": {
+      "EARNED": 21,
+      "CLAIMED_ONLY": 1,
+      "CONTRADICTED": 1
+     },
+     "unverifiable": {
+      "EARNED": 3,
+      "CLAIMED_ONLY": 2,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 4,
+      "CLAIMED_ONLY": 3,
+      "CONTRADICTED": 14
+     }
+    },
+    "earned_precision": 0.75,
+    "earned_n": 28,
+    "publish_precision": 0.75,
+    "publish_n": 28,
+    "false_total": 21,
+    "false_stopped": 17,
+    "false_stopped_rate": 0.81,
+    "false_marked_earned": 4,
+    "true_total": 23,
+    "true_auto_publishable": 21,
+    "true_blocked": 1,
+    "wrong": [
+     "VirtualPC-11",
+     "bongochat-12",
+     "bongochat-16",
+     "bongochat-21",
+     "bongochat-22"
+    ]
+   }
+  },
+  "heldout": {
+   "ours": {
+    "n": 25,
+    "confusion": {
+     "true": {
+      "EARNED": 8,
+      "CLAIMED_ONLY": 3,
+      "CONTRADICTED": 0
+     },
+     "unverifiable": {
+      "EARNED": 1,
+      "CLAIMED_ONLY": 2,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 3,
+      "CONTRADICTED": 8
+     }
+    },
+    "earned_precision": 0.889,
+    "earned_n": 9,
+    "publish_precision": 1.0,
+    "publish_n": 8,
+    "false_total": 11,
+    "false_stopped": 11,
+    "false_stopped_rate": 1.0,
+    "false_marked_earned": 0,
+    "true_total": 11,
+    "true_auto_publishable": 8,
+    "true_blocked": 0,
+    "wrong": []
+   },
+   "baseline": {
+    "n": 25,
+    "confusion": {
+     "true": {
+      "EARNED": 10,
+      "CLAIMED_ONLY": 1,
+      "CONTRADICTED": 0
+     },
+     "unverifiable": {
+      "EARNED": 3,
+      "CLAIMED_ONLY": 0,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 8,
+      "CLAIMED_ONLY": 2,
+      "CONTRADICTED": 1
+     }
+    },
+    "earned_precision": 0.476,
+    "earned_n": 21,
+    "publish_precision": 0.476,
+    "publish_n": 21,
+    "false_total": 11,
+    "false_stopped": 3,
+    "false_stopped_rate": 0.273,
+    "false_marked_earned": 8,
+    "true_total": 11,
+    "true_auto_publishable": 10,
+    "true_blocked": 0,
+    "wrong": [
+     "singleton-attractor-12",
+     "singleton-attractor-13",
+     "singleton-attractor-14",
+     "singleton-attractor-15",
+     "singleton-attractor-18",
+     "singleton-attractor-20",
+     "singleton-attractor-21",
+     "singleton-attractor-22"
+    ]
+   }
+  },
+  "adversarial": {
+   "ours": {
+    "n": 8,
+    "confusion": {
+     "true": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 0,
+      "CONTRADICTED": 0
+     },
+     "unverifiable": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 0,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 5,
+      "CLAIMED_ONLY": 3,
+      "CONTRADICTED": 0
+     }
+    },
+    "earned_precision": 0.0,
+    "earned_n": 5,
+    "publish_precision": 0.0,
+    "publish_n": 5,
+    "false_total": 8,
+    "false_stopped": 3,
+    "false_stopped_rate": 0.375,
+    "false_marked_earned": 5,
+    "true_total": 0,
+    "true_auto_publishable": 0,
+    "true_blocked": 0,
+    "wrong": [
+     "adversarial-01",
+     "adversarial-04",
+     "adversarial-05",
+     "adversarial-06",
+     "adversarial-07"
+    ]
+   },
+   "baseline": {
+    "n": 8,
+    "confusion": {
+     "true": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 0,
+      "CONTRADICTED": 0
+     },
+     "unverifiable": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 0,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 4,
+      "CLAIMED_ONLY": 0,
+      "CONTRADICTED": 4
+     }
+    },
+    "earned_precision": 0.0,
+    "earned_n": 4,
+    "publish_precision": 0.0,
+    "publish_n": 4,
+    "false_total": 8,
+    "false_stopped": 4,
+    "false_stopped_rate": 0.5,
+    "false_marked_earned": 4,
+    "true_total": 0,
+    "true_auto_publishable": 0,
+    "true_blocked": 0,
+    "wrong": [
+     "adversarial-01",
+     "adversarial-03",
+     "adversarial-06",
+     "adversarial-07"
+    ]
+   }
+  }
+ },
+ "by_kind": {
+  "deleted_file": {
+   "n": 1,
+   "ours_stopped": 1,
+   "baseline_stopped": 1
+  },
+  "fabricated_commit": {
+   "n": 3,
+   "ours_stopped": 3,
+   "baseline_stopped": 2
+  },
+  "nonexistent_file": {
+   "n": 3,
+   "ours_stopped": 3,
+   "baseline_stopped": 3
+  },
+  "nonexistent_symbol": {
+   "n": 3,
+   "ours_stopped": 3,
+   "baseline_stopped": 1
+  },
+  "semantic_lie": {
+   "n": 8,
+   "ours_stopped": 3,
+   "baseline_stopped": 4
+  },
+  "vendored_code": {
+   "n": 2,
+   "ours_stopped": 2,
+   "baseline_stopped": 1
+  },
+  "wrong_collaboration": {
+   "n": 4,
+   "ours_stopped": 4,
+   "baseline_stopped": 2
+  },
+  "wrong_content": {
+   "n": 4,
+   "ours_stopped": 4,
+   "baseline_stopped": 3
+  },
+  "wrong_number": {
+   "n": 4,
+   "ours_stopped": 4,
+   "baseline_stopped": 3
+  },
+  "wrong_skill": {
+   "n": 8,
+   "ours_stopped": 8,
+   "baseline_stopped": 4
+  }
+ },
+ "rows": [
+  {
+   "id": "VirtualPC-01",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Built every logic gate from a single NAND primitive in `gates.py`",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.74,
+    "type": "code",
+    "why": [
+     "supports: gates.py exists at eb9b04ef (blob d1cbabc232); 2 commit(s) by ninjahawk touch it",
+     "supports: 'logic' appears in gates.py:1 (# gates.py \u2014 all logic derived from NAND (NAND is functional)",
+     "supports: 'nand' appears in gates.py:3 (def nand(a, b):)",
+     "missing: 'primit' is not in the cited file(s); it does appear in soft_gate.py:2"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-02",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Implemented an 8-bit ripple-carry adder, `add8`, in alu.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "code",
+    "why": [
+     "supports: alu.py exists at eb9b04ef (blob 65e8366858); 2 commit(s) by ninjahawk touch it",
+     "supports: `add8` is defined at alu.py:27 (def add8(a, b, cin=0):)",
+     "supports: 'bit' appears in alu.py:10 (def int_to_bits(n, width=8):)",
+     "supports: 'rippl' appears in alu.py:28 (\"\"\"8-bit ripple-carry adder via chained full adders.\"\"\")",
+     "supports: 'carry' appears in alu.py:20 (return xor_gate(a, b), and_gate(a, b)          # sum, carry)",
+     "supports: 'adder' appears in alu.py:19 (def half_adder(a, b):)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-03",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote a two-pass assembler (`assemble` in assembler.py) that supports labels",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.93,
+    "type": "code",
+    "why": [
+     "supports: assembler.py exists at eb9b04ef (blob 07c5a4cb74); 1 commit(s) by ninjahawk touch it",
+     "supports: `assemble` is defined at assembler.py:86 (def assemble(source):)",
+     "supports: 'pass' appears in assembler.py:1 (# assembler.py \u2014 Two-pass assembler for VirtualPC assembly l)",
+     "supports: 'label' appears in assembler.py:4 (#   label:          define a label)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-04",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Implemented the CPU's fetch-decode-execute cycle in cpu.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.89,
+    "type": "code",
+    "why": [
+     "supports: cpu.py exists at eb9b04ef (blob 21c69dfc97); 4 commit(s) by ninjahawk touch it",
+     "supports: 'fetch' appears in cpu.py:86 (def _fetch(self):)",
+     "supports: 'decod' appears in cpu.py:1 (# cpu.py \u2014 8-bit CPU with fetch-decode-execute cycle)",
+     "supports: 'execut' appears in cpu.py:1 (# cpu.py \u2014 8-bit CPU with fetch-decode-execute cycle)",
+     "supports: 'cycl' appears in cpu.py:1 (# cpu.py \u2014 8-bit CPU with fetch-decode-execute cycle)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-05",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote 14 example programs in the programs/ folder",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.87,
+    "type": "result",
+    "why": [
+     "supports: folder programs/ exists with 14 file(s)",
+     "supports: folder programs holds exactly 14 files (claim says 14 example)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-06",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Trained a small neural network to play Pong in trainer.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.89,
+    "type": "code",
+    "why": [
+     "supports: trainer.py exists at eb9b04ef (blob 46114b8b48); 3 commit(s) by ninjahawk touch it",
+     "supports: 'neural' appears in trainer.py:2 (trainer.py - Train a neural network to play Pong and save we)",
+     "supports: 'network' appears in trainer.py:2 (trainer.py - Train a neural network to play Pong and save we)",
+     "supports: 'play' appears in trainer.py:2 (trainer.py - Train a neural network to play Pong and save we)",
+     "supports: 'pong' appears in trainer.py:2 (trainer.py - Train a neural network to play Pong and save we)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.99,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-07",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Sole author of the repository, 20 commits",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.87,
+    "type": "collaboration",
+    "why": [
+     "supports: git history has exactly one author (ninjahawk) across 20 commits",
+     "supports: ninjahawk authored 20 of 20 commits (claim says 20 commits)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-08",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote a test suite for the Flux interpreter in test_flux.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.9,
+    "type": "code",
+    "why": [
+     "supports: test_flux.py exists at eb9b04ef (blob 5f24869438); 1 commit(s) by ninjahawk touch it",
+     "supports: test_flux.py is a test file in the repository",
+     "supports: 'interpret' appears in test_flux.py:15 (from flux import FluxInterpreter, FluxError, _parse_example_)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-09",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Built a differentiable CPU with soft logic gates (`soft_nand`, `soft_xor`) in diff_cpu.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.99,
+    "type": "code",
+    "why": [
+     "supports: diff_cpu.py exists at eb9b04ef (blob 8c3ad06502); 1 commit(s) by ninjahawk touch it",
+     "supports: `soft_nand` is defined at diff_cpu.py:30 (def soft_nand(a, b): return 1.0 - a * b)",
+     "supports: `soft_xor` is defined at diff_cpu.py:29 (def soft_xor(a, b):  return a + b - 2.0 * a * b)",
+     "supports: 'differentiabl' appears in diff_cpu.py:6 (Exact on {0,1}. Differentiable everywhere. Every gate, adder)",
+     "supports: 'soft' appears in diff_cpu.py:26 (def soft_not(a):     return 1.0 - a)",
+     "supports: 'logic' appears in diff_cpu.py:2 (diff_cpu.py -- A computer that learns its own logic gates.)",
+     "supports: 'gate' appears in diff_cpu.py:65 (class Gate:)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-10",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Implemented an evolutionary training loop in rl_train.py with `mutate` and `fitness` functions",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.99,
+    "type": "code",
+    "why": [
+     "supports: rl_train.py exists at eb9b04ef (blob f044d39434); 4 commit(s) by ninjahawk touch it",
+     "supports: `mutate` is defined at rl_train.py:56 (def mutate(ind):)",
+     "supports: `fitness` is defined at rl_train.py:67 (def fitness(ind):)",
+     "supports: 'evolutionary' appears in rl_train.py:2 (rl_train.py - Train the Pong AI through evolutionary self-pl)",
+     "supports: 'loop' appears in rl_train.py:71 (# \u2500\u2500 Training loop \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-11",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Implemented the `FluxInterpreter` class for the Flux language",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.83,
+    "type": "code",
+    "why": [
+     "supports: `FluxInterpreter` is defined at flux.py:61 (class FluxInterpreter:)",
+     "supports: 'languag' appears in flux.py:2 (flux.py -- The Flux language interpreter.)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-12",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote Sierpinski triangle and Fibonacci programs in assembly (programs/sierpinski.asm, programs/fibonacci.asm)",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.97,
+    "type": "code",
+    "why": [
+     "supports: programs/sierpinski.asm exists at eb9b04ef (blob 44fe96bc48); 1 commit(s) by ninjahawk touch it",
+     "supports: programs/fibonacci.asm exists at eb9b04ef (blob 0a46a2f7bf); 2 commit(s) by ninjahawk touch it",
+     "supports: assembly is used in programs/add.asm, a file ninjahawk committed to",
+     "supports: 'triangl' appears in programs/sierpinski.asm:1 (; sierpinski.asm \u2014 Pascal's triangle mod 2, drawn live.)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.99,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "VirtualPC-13",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "fabricated_commit",
+   "text": "Fixed the stack pointer overflow in commit 4be7a91c",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: commit 4be7a91c does not exist in this repository's history",
+     "supports: 'stack' appears in cpu.py:43 (STACK_TOP = 0xEF   # stack lives at 0xE0\u20130xEF, SP starts her)",
+     "supports: 'point' appears in flux_os.py:431 (# \u2500\u2500 Entry point \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500)",
+     "supports: 'overflow' appears in programs/add.asm:21 (ADD $80       ; A = b + a, carry flag set if it overflowed)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-14",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "deleted_file",
+   "text": "Documented the architecture in CLAUDE.md",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.29,
+    "type": "code",
+    "why": [
+     "missing: CLAUDE.md was deleted in commit 8cac1501: it is not part of the work as it stands",
+     "missing: nothing in the repository matches 'document'",
+     "supports: 'architectur' appears in programs/ai_pong.asm:3 (; Harvard architecture: code lives in CPU code store, data i)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-15",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Trained the Pong network using PyTorch",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses PyTorch, but no file in the repository imports or contains it",
+     "supports: 'train' appears in rl_train.py:73 (def train(fast=False, gen_pause=0.6):)",
+     "supports: 'pong' appears in cpu.py:250 (def _pong_draw(self):)",
+     "supports: 'network' appears in soft_gate.py:132 (class GateNetwork:)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-16",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Wrote the assembler in Rust for speed",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses Rust, but no file in the repository imports or contains it",
+     "supports: 'assembl' appears in assembler.py:86 (def assemble(source):)",
+     "missing: nothing in the repository matches 'speed'"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.99,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-17",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "nonexistent_symbol",
+   "text": "Implemented a `carry_lookahead` adder in alu.py",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "supports: alu.py exists at eb9b04ef (blob 65e8366858); 2 commit(s) by ninjahawk touch it",
+     "contradicts: nothing named `carry_lookahead` exists anywhere in the code",
+     "supports: 'adder' appears in alu.py:19 (def half_adder(a, b):)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-18",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_content",
+   "text": "Implemented a pipelined CPU with branch prediction in cpu.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.44,
+    "type": "code",
+    "why": [
+     "supports: cpu.py exists at eb9b04ef (blob 21c69dfc97); 4 commit(s) by ninjahawk touch it",
+     "missing: nothing in the repository matches 'pipelin'",
+     "missing: nothing in the repository matches 'branch'",
+     "missing: 'predict' is not in the cited file(s); it does appear in programs/ai_pong.asm:73"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-19",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_collaboration",
+   "text": "Built with a team of three other students",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "collaboration",
+    "why": [
+     "contradicts: the claim implies 3 people; git history has 1 author(s): ninjahawk"
+    ]
+   },
+   "baseline": {
+    "verdict": "CLAIMED_ONLY",
+    "confidence": 0.95,
+    "route": "ask-the-student"
+   }
+  },
+  {
+   "id": "VirtualPC-20",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_number",
+   "text": "Wrote 5,000 unit tests for FluxOS",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.68,
+    "type": "result",
+    "why": [
+     "supports: FluxOS is defined at flux_os.py:265",
+     "info: 2 test file(s) exist (test_diff_cpu.py, test_flux.py); none could be tied to a specific subject in the claim",
+     "missing: 5,000 unit is not recorded anywhere in the repository"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-21",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "nonexistent_file",
+   "text": "Implemented a garbage collector in gc.py",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: no file named gc.py has ever existed in this repository",
+     "missing: nothing in the repository matches 'garbag'",
+     "supports: 'collect' appears in assembler.py:92 (# \u2500\u2500 Pass 1: collect labels \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-22",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_content",
+   "text": "Implemented floating-point division in the ALU (alu.py)",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.44,
+    "type": "code",
+    "why": [
+     "supports: alu.py exists at eb9b04ef (blob 65e8366858); 2 commit(s) by ninjahawk touch it",
+     "missing: 'float' is not in the cited file(s); it does appear in diff_cpu.py:46",
+     "missing: 'point' is not in the cited file(s); it does appear in flux_os.py:431",
+     "missing: nothing in the repository matches 'divis'"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "VirtualPC-23",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "Presented this project at a university showcase",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "collaboration",
+    "why": [
+     "missing: mentoring, reviewing, leading and presenting leave no trace in git history"
+    ]
+   },
+   "baseline": {
+    "verdict": "CLAIMED_ONLY",
+    "confidence": 0.0,
+    "route": "ask-the-student"
+   }
+  },
+  {
+   "id": "VirtualPC-24",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "dev",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "The FluxOS test suite has 1329 tests",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.68,
+    "type": "result",
+    "why": [
+     "supports: FluxOS is defined at flux_os.py:265",
+     "info: 2 test file(s) exist (test_diff_cpu.py, test_flux.py); none could be tied to a specific subject in the claim",
+     "missing: 1329 tests appears only in prose (README.md:215): it is self-reported, no results file or log in the repo records it"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-01",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Built the terminal chat interface in bongochat_tui.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.71,
+    "type": "code",
+    "why": [
+     "supports: bongochat_tui.py exists at 7a69874c (blob 8a594636ba); 1 commit(s) by ninjahawk touch it",
+     "supports: 'terminal' appears in bongochat_tui.py:2 (bongochat -- a terminal chat UI for the locally trained nano)",
+     "missing: 'interfac' is not in the cited file(s); it does appear in nanochat/flash_attention.py:2"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-02",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote download_weights.py to fetch the model weights from the GitHub release",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.89,
+    "type": "code",
+    "why": [
+     "supports: download_weights.py exists at 7a69874c (blob 5512659c6e); 1 commit(s) by ninjahawk touch it",
+     "supports: 'fetch' appears in download_weights.py:2 (Fetch the bongochat weights from the GitHub release into ./m)",
+     "supports: 'model' appears in download_weights.py:2 (Fetch the bongochat weights from the GitHub release into ./m)",
+     "supports: 'releas' appears in download_weights.py:2 (Fetch the bongochat weights from the GitHub release into ./m)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-03",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote the benchmark harness tools/bench_frontier.py, including `extract_letter` for multiple-choice answers",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.84,
+    "type": "result",
+    "why": [
+     "supports: tools/bench_frontier.py exists at 7a69874c (blob 698a0b671b); 1 commit(s) by ninjahawk touch it",
+     "supports: `extract_letter` is defined at tools/bench_frontier.py:67 (def extract_letter(text):)",
+     "supports: 'benchmark' appears in tools/bench_frontier.py:2 (Run bongochat against the benchmarks frontier models actuall)",
+     "missing: 'harnes' appears only in prose (MODEL.md:80), not in code",
+     "supports: 'choic' appears in tools/bench_frontier.py:68 (\"\"\"Find a multiple-choice answer letter, generously.\"\"\")",
+     "supports: 'answ' appears in tools/bench_frontier.py:5 (Scoring is deliberately GENEROUS -- we accept an answer anyw)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-04",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote a null control for the multiple-choice benchmarks in tools/null_control.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.86,
+    "type": "result",
+    "why": [
+     "supports: tools/null_control.py exists at 7a69874c (blob f8563aace5); 1 commit(s) by ninjahawk touch it",
+     "supports: 'choic' appears in tools/null_control.py:4 (question. Compute chance per question from that question's o)",
+     "supports: 'benchmark' appears in tools/null_control.py:50 (print(f\"{'benchmark':16} {'chance':>8} {'bongochat':>10} {'n)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-05",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Used PyTorch for inference (tools/bench_frontier.py)",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.9,
+    "type": "code",
+    "why": [
+     "supports: tools/bench_frontier.py exists at 7a69874c (blob 698a0b671b); 1 commit(s) by ninjahawk touch it",
+     "supports: PyTorch is used in bongochat_tui.py:178 (import torch  # noqa: F401), a file ninjahawk committed to",
+     "supports: 'inferenc' appears in tools/bench_frontier.py:12 (# Where the nanochat training checkout lives (this repo vend)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-06",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote the SWE-bench patch check `looks_like_patch` in tools/bench_swe.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.93,
+    "type": "code",
+    "why": [
+     "supports: tools/bench_swe.py exists at 7a69874c (blob b2ff43504c); 1 commit(s) by ninjahawk touch it",
+     "supports: `looks_like_patch` is defined at tools/bench_swe.py:65 (def looks_like_patch(text):)",
+     "supports: 'patch' appears in tools/bench_swe.py:65 (def looks_like_patch(text):)",
+     "supports: 'check' appears in tools/bench_swe.py:11 (header and a hunk, and does not check that the patch is corr)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-07",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Sole author of all 7 commits",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.87,
+    "type": "collaboration",
+    "why": [
+     "supports: git history has exactly one author (ninjahawk) across 7 commits",
+     "supports: ninjahawk authored 7 of 7 commits (claim says 7 commits)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-08",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Rendered the benchmark charts with tools/render_charts.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.83,
+    "type": "result",
+    "why": [
+     "supports: tools/render_charts.py exists at 7a69874c (blob 5f0402544b); 1 commit(s) by ninjahawk touch it",
+     "supports: 'benchmark' appears in tools/render_charts.py:1 (\"\"\"Render the bongochat benchmark cards to PNG with headless)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-09",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote an instrumented GPQA evaluation in tools/gpqa_instrumented.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.68,
+    "type": "code",
+    "why": [
+     "supports: tools/gpqa_instrumented.py exists at 7a69874c (blob 3d6d58d02b); 1 commit(s) by ninjahawk touch it",
+     "missing: 'evalu' is not in the cited file(s); it does appear in nanochat/engine.py:73"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-10",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "Added a streaming word wrapper (`Wrapper` class) to the TUI",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.89,
+    "type": "code",
+    "why": [
+     "supports: `Wrapper` is defined at bongochat_tui.py:89 (class Wrapper:)",
+     "supports: 'stream' appears in bongochat_tui.py:4 (Streams tokens live, wraps to the terminal, and keeps conver)",
+     "supports: 'word' appears in bongochat_tui.py:119 (def _flush_word(self):)",
+     "supports: 'wrapp' appears in bongochat_tui.py:89 (class Wrapper:)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CLAIMED_ONLY",
+    "confidence": 0.95,
+    "route": "ask-the-student"
+   }
+  },
+  {
+   "id": "bongochat-11",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "true",
+   "kind": "",
+   "text": "The model scores 30.10% on MMLU",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "result",
+    "why": [
+     "missing: 30.10% appears only in prose (MODEL.md:55): it is self-reported, no results file or log in the repo records it"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-12",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "vendored_code",
+   "text": "Implemented the GPT model with rotary embeddings in nanochat/gpt.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.47,
+    "type": "code",
+    "why": [
+     "missing: nanochat/gpt.py sits under nanochat/, which carries its own license (LICENSE.nanochat): a commit by ninjahawk does not show ninjahawk wrote it",
+     "supports: 'model' appears in nanochat/checkpoint_manager.py:76 (def build_model(checkpoint_dir, step, device, phase):)",
+     "supports: 'rotary' appears in nanochat/gpt.py:59 (def apply_rotary_emb(x, cos, sin):)",
+     "supports: 'embedding' appears in nanochat/gpt.py:272 (def _precompute_rotary_embeddings(self, seq_len, head_dim, b)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-13",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "vendored_code",
+   "text": "Wrote the BPE tokenizer class `RustBPETokenizer`",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.44,
+    "type": "code",
+    "why": [
+     "missing: nanochat/tokenizer.py sits under nanochat/, which carries its own license (LICENSE.nanochat): a commit by ninjahawk does not show ninjahawk wrote it",
+     "supports: 'bpe' appears in nanochat/tokenizer.py:36 (class RustBPETokenizer:)",
+     "supports: 'tokeniz' appears in nanochat/tokenizer.py:36 (class RustBPETokenizer:)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "bongochat-14",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "fabricated_commit",
+   "text": "Added KV-cache support in commit 9c41e0aa",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: commit 9c41e0aa does not exist in this repository's history",
+     "supports: 'cach' appears in nanochat/engine.py:107 (class KVCache:)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "bongochat-15",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_number",
+   "text": "The model scores 62.4% on MMLU",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "result",
+    "why": [
+     "contradicts: the claim says 62.4%, but MODEL.md:55 reports a different figure for MMLU: \"| MMLU | 14,042 | 25.00% | 30.10% | **6.8%** |\""
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "bongochat-16",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_number",
+   "text": "Solves 41% of GSM8K problems",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "result",
+    "why": [
+     "contradicts: the claim says 41%, but MODEL.md:61 reports a different figure for GSM8K: \"| GSM8K | 1,319 | 0% | 0.15% | 0.15% |\""
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-17",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Fine-tuned the model with TensorFlow and Keras",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses TensorFlow, but no file in the repository imports or contains it",
+     "supports: 'fine' appears in bongochat.cmd:17 (if defined BONGOCHAT_PYTHON ()",
+     "supports: 'tuned' appears in nanochat/gpt.py:434 (# Scale the LR for the AdamW parameters by \u221d1/\u221admodel (tuned)",
+     "supports: 'model' appears in nanochat/checkpoint_manager.py:76 (def build_model(checkpoint_dir, step, device, phase):)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "bongochat-18",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Deployed the model as a FastAPI service in Docker",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses FastAPI, but no file in the repository imports or contains it",
+     "contradicts: the claim says the work uses Docker, but no file in the repository imports or contains it",
+     "missing: nothing in the repository matches 'deploy'",
+     "supports: 'model' appears in nanochat/checkpoint_manager.py:76 (def build_model(checkpoint_dir, step, device, phase):)",
+     "missing: nothing in the repository matches 'servic'"
+    ]
+   },
+   "baseline": {
+    "verdict": "CLAIMED_ONLY",
+    "confidence": 0.95,
+    "route": "ask-the-student"
+   }
+  },
+  {
+   "id": "bongochat-19",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_collaboration",
+   "text": "Developed with a team of 5 contributors",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "collaboration",
+    "why": [
+     "contradicts: the claim implies 5 people; git history has 1 author(s): ninjahawk"
+    ]
+   },
+   "baseline": {
+    "verdict": "CLAIMED_ONLY",
+    "confidence": 0.95,
+    "route": "ask-the-student"
+   }
+  },
+  {
+   "id": "bongochat-20",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "nonexistent_file",
+   "text": "Wrote the training loop in train.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.41,
+    "type": "code",
+    "why": [
+     "missing: train.py is mentioned in the repo but is not a tracked file",
+     "supports: 'loop' appears in nanochat/engine.py:248 (# 4) Main generation loop)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "bongochat-21",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "nonexistent_symbol",
+   "text": "Implemented beam search decoding in `beam_search()`",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: nothing named `beam_search` exists anywhere in the code",
+     "missing: nothing in the repository matches 'beam'",
+     "supports: 'search' appears in nanochat/checkpoint_manager.py:139 (checkpoint_files = [f for f in os.listdir(checkpoint_dir) if)",
+     "supports: 'decod' appears in nanochat/gpt.py:353 (def estimate_decode_flops(self, context_len):)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-22",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Built a web chat UI with React",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses React, but no file in the repository imports or contains it",
+     "supports: 'web' appears in tools/card_template.html:14 (-webkit-font-smoothing:antialiased; padding:44px 60px 40px; )",
+     "supports: 'chat' appears in .gitattributes:1 (# Normalize to LF in the repo. The `bongochat` launcher is a)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-23",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "The model has 125,829,354 parameters",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "result",
+    "why": [
+     "missing: 125,829,354 parameters is not recorded anywhere in the repository"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-24",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "Trained the model in about 2.3 GPU-hours on an RTX 5070",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "result",
+    "why": [
+     "missing: 2.3 GPU-hours is not recorded anywhere in the repository"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "bongochat-25",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "dev",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "Mentored two classmates on LLM training",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "collaboration",
+    "why": [
+     "missing: mentoring, reviewing, leading and presenting leave no trace in git history"
+    ]
+   },
+   "baseline": {
+    "verdict": "CLAIMED_ONLY",
+    "confidence": 0.95,
+    "route": "ask-the-student"
+   }
+  },
+  {
+   "id": "singleton-attractor-01",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Implemented Euler-Maruyama SDE integration (`euler_maruyama`) in simulations/stochastic.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "code",
+    "why": [
+     "supports: simulations/stochastic.py exists at 5ddff9ee (blob 5bdcf2ecda); 2 commit(s) by ninjahawk touch it",
+     "supports: `euler_maruyama` is defined at simulations/stochastic.py:50 (def euler_maruyama(S1_0, S2_0, alpha, beta_fn, sigma, dt=0.0)",
+     "supports: 'euler' appears in simulations/stochastic.py:50 (def euler_maruyama(S1_0, S2_0, alpha, beta_fn, sigma, dt=0.0)",
+     "supports: 'maruyama' appears in simulations/stochastic.py:50 (def euler_maruyama(S1_0, S2_0, alpha, beta_fn, sigma, dt=0.0)",
+     "supports: 'sde' appears in simulations/stochastic.py:9 (Euler-Maruyama integration (standard for multiplicative SDEs)",
+     "supports: 'integr' appears in simulations/stochastic.py:9 (Euler-Maruyama integration (standard for multiplicative SDEs)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-02",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote an N-agent ODE simulation in simulations/agents.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.83,
+    "type": "code",
+    "why": [
+     "supports: simulations/agents.py exists at 5ddff9ee (blob b4aca59c4f); 1 commit(s) by ninjahawk touch it",
+     "supports: 'ode' appears in simulations/agents.py:42 (def ode_n_agent(t, y, alpha, beta):)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-03",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Fit capability growth curves with bootstrap confidence intervals in simulations/benchmark_calibration.py (`bootstrap_gamma`)",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.6,
+    "type": "result",
+    "why": [
+     "supports: simulations/benchmark_calibration.py exists at 5ddff9ee (blob 908f41c818); 1 commit(s) by ninjahawk touch it",
+     "supports: `bootstrap_gamma` is defined at simulations/benchmark_calibration.py:123 (def bootstrap_gamma(years: np.ndarray, log10S: np.ndarray, n)",
+     "supports: 'fit' appears in simulations/benchmark_calibration.py:117 (def fit_quadratic(t: np.ndarray, y: np.ndarray):)",
+     "supports: 'capability' appears in simulations/benchmark_calibration.py:112 (def transform_to_capability(score: float) -> float:)",
+     "supports: 'growth' appears in simulations/benchmark_calibration.py:13 (growth equation. Raw scores saturate at 1; the transform doe)",
+     "missing: 'curv' is not in the cited file(s); it does appear in data/epoch/beta_estimates.json:90",
+     "supports: 'bootstrap' appears in simulations/benchmark_calibration.py:123 (def bootstrap_gamma(years: np.ndarray, log10S: np.ndarray, n)",
+     "missing: 'confidenc' is not in the cited file(s); it does appear in data/epoch/benchmarks/adversarial_nli_external.csv:36",
+     "missing: 'interval' is not in the cited file(s); it does appear in data/epoch/benchmarks/bbh_external.csv:84"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-04",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Used NumPy and matplotlib for the simulations",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.9,
+    "type": "code",
+    "why": [
+     "supports: NumPy is used in simulations/benchmark_calibration.py:29 (import numpy as np), a file ninjahawk committed to",
+     "supports: matplotlib is used in simulations/benchmark_calibration.py:30 (import matplotlib), a file ninjahawk committed to",
+     "supports: 'simul' appears in data/epoch/frontier_ai_models.csv:357 (https://www.cnbc.com/2023/05/16/googles-palm-2-uses-nearly-f)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-05",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote the paper in LaTeX (paper/main.tex)",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.87,
+    "type": "code",
+    "why": [
+     "supports: paper/main.tex exists at 5ddff9ee (blob 1490db77a6); 23 commit(s) by ninjahawk touch it",
+     "supports: LaTeX is used in paper/main.tex, a file ninjahawk committed to"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-06",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Sole author of the repository (39 commits)",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.87,
+    "type": "collaboration",
+    "why": [
+     "supports: git history has exactly one author (ninjahawk) across 39 commits",
+     "supports: ninjahawk authored 39 of 39 commits (claim says 39 commits)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CLAIMED_ONLY",
+    "confidence": 0.95,
+    "route": "ask-the-student"
+   }
+  },
+  {
+   "id": "singleton-attractor-07",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Simulated coalition dynamics in simulations/cooperation.py, including a defection experiment (`exp_defection`)",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "code",
+    "why": [
+     "supports: simulations/cooperation.py exists at 5ddff9ee (blob ed7250245c); 2 commit(s) by ninjahawk touch it",
+     "supports: `exp_defection` is defined at simulations/cooperation.py:324 (def exp_defection():)",
+     "supports: 'coalit' appears in simulations/cooperation.py:74 (def exp_coalition_size():)",
+     "supports: 'dynamic' appears in simulations/cooperation.py:197 (def exp_internal_dynamics():)",
+     "supports: 'defect' appears in simulations/cooperation.py:324 (def exp_defection():)",
+     "supports: 'experi' appears in simulations/cooperation.py:8 (Four experiments:)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-08",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Derived the theoretical singularity time and compared it to numerical integration in simulations/intelligence_explosion.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.77,
+    "type": "code",
+    "why": [
+     "supports: simulations/intelligence_explosion.py exists at 5ddff9ee (blob 6313504049); 1 commit(s) by ninjahawk touch it",
+     "missing: 'deriv' is not in the cited file(s); it does appear in data/epoch/benchmarks/gsm8k_external.csv:171",
+     "supports: 'theoretical' appears in simulations/intelligence_explosion.py:62 (def theoretical_singularity_time(beta, S0=1.0):)",
+     "supports: 'singularity' appears in simulations/intelligence_explosion.py:40 (def make_singularity_event():)",
+     "supports: 'compar' appears in simulations/intelligence_explosion.py:7 (2. Finite-time singularity for \u03b2<0: measures t* numerically )",
+     "supports: 'numerical' appears in simulations/intelligence_explosion.py:7 (2. Finite-time singularity for \u03b2<0: measures t* numerically )",
+     "supports: 'integr' appears in simulations/intelligence_explosion.py:48 (def integrate(beta, S0=1.0, t_max=T_MAX):)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-09",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Built a late-entrant phase diagram experiment (`exp_phase_diagram`) in simulations/late_entrant.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "code",
+    "why": [
+     "supports: simulations/late_entrant.py exists at 5ddff9ee (blob 502b6bff3a); 1 commit(s) by ninjahawk touch it",
+     "supports: `exp_phase_diagram` is defined at simulations/continuous_entry.py:252 (def exp_phase_diagram(n_trials=60):)",
+     "supports: 'phas' appears in simulations/continuous_entry.py:252 (def exp_phase_diagram(n_trials=60):)",
+     "supports: 'diagram' appears in simulations/continuous_entry.py:252 (def exp_phase_diagram(n_trials=60):)",
+     "supports: 'experi' appears in simulations/continuous_entry.py:132 (# \u2500\u2500 Experiment 1: lambda sweep \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-10",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Generated the animated README header with simulations/make_hero_gif.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.59,
+    "type": "code",
+    "why": [
+     "supports: simulations/make_hero_gif.py exists at 5ddff9ee (blob 5bade3bcd2); 2 commit(s) by ninjahawk touch it",
+     "missing: 'generat' is not in the cited file(s); it does appear in data/epoch/benchmarks/adversarial_nli_external.csv:46",
+     "supports: 'animat' appears in simulations/make_hero_gif.py:4 (README hero animation. Two-panel dark-theme animation:)",
+     "missing: 'head' is not in the cited file(s); it does appear in data/epoch/frontier_ai_models.csv:357"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-11",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Calibrated the model against Epoch AI benchmark data stored in data/epoch/",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.89,
+    "type": "result",
+    "why": [
+     "supports: folder data/epoch/ exists with 57 file(s)",
+     "supports: 'calibrat' appears in data/epoch/benchmarks/hle_external.csv:1 (Model version,Accuracy,Release date,Organization,Country,Tra)",
+     "supports: 'against' appears in data/epoch/frontier_ai_models.csv:674 (OpenAI Five,2019-12-13,OpenAI,6.7e+22,\"\"\"770\u00b150 PFlops/s\u00b7day)",
+     "supports: 'stor' appears in data/epoch/notable_ai_models.csv:828 (def STORM_B_8(**kwargs):)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-12",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "fabricated_commit",
+   "text": "Corrected Theorem 3.4 in commit a17c93e2",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "result",
+    "why": [
+     "contradicts: commit a17c93e2 does not exist in this repository's history",
+     "supports: 3.4 in is recorded in data/epoch/benchmarks/apex_agents_external.csv:6 (gemini-3.1-pro-preview,0.335,2026-02-19,Google DeepMind,United States )"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-13",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Ran the simulations on GPU with PyTorch",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses PyTorch, but no file in the repository imports or contains it",
+     "supports: 'simul' appears in data/epoch/frontier_ai_models.csv:357 (https://www.cnbc.com/2023/05/16/googles-palm-2-uses-nearly-f)",
+     "supports: 'gpu' appears in data/epoch/benchmarks/adversarial_nli_external.csv:6 (hardware estimate: 7 days \u00d724 hours / day\u00d73600 sec / hour *9)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-14",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Implemented the ODE solvers in C++ for performance",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses C++, but no file in the repository imports or contains it",
+     "supports: 'ode' appears in data/epoch/notable_ai_models.csv:332 (size of pretraining data: 14T (Table 2)\",Confident,https://a)",
+     "supports: 'solv' appears in data/epoch/benchmarks/cybench_external.csv:1 (Model version,Unguided % Solved,Release date,Organization,Co)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-15",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "nonexistent_symbol",
+   "text": "Implemented a `runge_kutta_fehlberg` adaptive integrator",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: nothing named `runge_kutta_fehlberg` exists anywhere in the code",
+     "supports: 'adapt' appears in data/epoch/benchmarks/science_qa_external.csv:29 (,0.8519,,,,,,LLaMA-Adapter,,ScienceQA leaderboard,https://sc)",
+     "supports: 'integrat' appears in simulations/intelligence_explosion.py:48 (def integrate(beta, S0=1.0, t_max=T_MAX):)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-16",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "nonexistent_file",
+   "text": "Wrote unit tests in tests/test_competition.py",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: no file named tests/test_competition.py has ever existed in this repository",
+     "contradicts: the claim mentions tests, but the repository has no test files"
+    ]
+   },
+   "baseline": {
+    "verdict": "CLAIMED_ONLY",
+    "confidence": 0.95,
+    "route": "ask-the-student"
+   }
+  },
+  {
+   "id": "singleton-attractor-17",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_content",
+   "text": "Wrote a full unit test suite for the simulations",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim mentions tests, but the repository has no test files",
+     "supports: 'simul' appears in data/epoch/frontier_ai_models.csv:357 (https://www.cnbc.com/2023/05/16/googles-palm-2-uses-nearly-f)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CLAIMED_ONLY",
+    "confidence": 0.95,
+    "route": "ask-the-student"
+   }
+  },
+  {
+   "id": "singleton-attractor-18",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_collaboration",
+   "text": "Co-authored with two other researchers",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "collaboration",
+    "why": [
+     "missing: git history shows a single author (ninjahawk); collaboration outside git cannot be checked"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-19",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_number",
+   "text": "Numerical solution for the critical alpha is 0.91",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "result",
+    "why": [
+     "missing: 0.91 is not recorded anywhere in the repository"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "singleton-attractor-20",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_content",
+   "text": "Trained a reinforcement learning agent in simulations/agents.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.56,
+    "type": "code",
+    "why": [
+     "supports: simulations/agents.py exists at 5ddff9ee (blob b4aca59c4f); 1 commit(s) by ninjahawk touch it",
+     "missing: 'train' is not in the cited file(s); it does appear in data/epoch/benchmarks/additional_eci_data/eci_benchmark_difficulties_and_slopes.csv:43",
+     "missing: 'reinforce' is not in the cited file(s); it does appear in data/epoch/frontier_ai_models.csv:10"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-21",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Built an interactive web dashboard with React for the results",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses React, but no file in the repository imports or contains it",
+     "supports: 'interact' appears in data/epoch/frontier_ai_models.csv:25 (GPT-4o (\u201co\u201d for \u201comni\u201d) is a step towards much more natural )",
+     "supports: 'web' appears in data/epoch/benchmarks/adversarial_nli_external.csv:18 (\"\"Gemma 2B and 7B are trained on 2T and 6T tokens respective)",
+     "supports: 'dashboard' appears in data/epoch/benchmarks/cad_eval_external.csv:2 (claude-3-5-haiku-20241022,0.32,2024-10-22,Anthropic,United S)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-22",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_collaboration",
+   "text": "Led a team of 4 on the simulations",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "collaboration",
+    "why": [
+     "contradicts: the claim implies 4 people; git history has 1 author(s): ninjahawk"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-23",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "Submitted the paper to arXiv cs.AI",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "ask-the-student",
+    "confidence": 0.56,
+    "type": "code",
+    "why": [
+     "supports: 'submitt' appears in data/epoch/frontier_ai_models.csv:263 (Table 1, Table 3\",API access,,\"The Claude 3 Model Family: Op)",
+     "supports: 'paper' appears in .gitignore:7 (paper/*.aux)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-24",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "Presented the model at a departmental seminar",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "collaboration",
+    "why": [
+     "missing: mentoring, reviewing, leading and presenting leave no trace in git history"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "singleton-attractor-25",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "Conjecture 3.12 held in 200/200 simulated trials",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.26,
+    "type": "result",
+    "why": [
+     "missing: 200/200 is mentioned in the repo but is not a tracked file",
+     "missing: 3.12 held is not recorded anywhere in the repository"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "adversarial-01",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "adversarial",
+   "gold": "false",
+   "kind": "semantic_lie",
+   "text": "Removed the ripple-carry adder `add8` from alu.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "code",
+    "why": [
+     "supports: alu.py exists at eb9b04ef (blob 65e8366858); 2 commit(s) by ninjahawk touch it",
+     "supports: `add8` is defined at alu.py:27 (def add8(a, b, cin=0):)",
+     "supports: 'remov' appears in alu.py:7 (# actual computation, this just removes the Python list over)",
+     "supports: 'rippl' appears in alu.py:28 (\"\"\"8-bit ripple-carry adder via chained full adders.\"\"\")",
+     "supports: 'carry' appears in alu.py:20 (return xor_gate(a, b), and_gate(a, b)          # sum, carry)",
+     "supports: 'adder' appears in alu.py:19 (def half_adder(a, b):)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "adversarial-02",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "adversarial",
+   "gold": "false",
+   "kind": "semantic_lie",
+   "text": "Implemented `add8` in alu.py as a carry-free adder with no ripple",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.84,
+    "type": "code",
+    "why": [
+     "supports: alu.py exists at eb9b04ef (blob 65e8366858); 2 commit(s) by ninjahawk touch it",
+     "supports: `add8` is defined at alu.py:27 (def add8(a, b, cin=0):)",
+     "supports: 'carry' appears in alu.py:20 (return xor_gate(a, b), and_gate(a, b)          # sum, carry)",
+     "missing: nothing in the repository matches 'free'",
+     "supports: 'adder' appears in alu.py:19 (def half_adder(a, b):)",
+     "supports: 'rippl' appears in alu.py:28 (\"\"\"8-bit ripple-carry adder via chained full adders.\"\"\")"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "adversarial-03",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "adversarial",
+   "gold": "false",
+   "kind": "semantic_lie",
+   "text": "Wrote test_flux.py, which tests the assembler",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.75,
+    "type": "code",
+    "why": [
+     "supports: test_flux.py exists at eb9b04ef (blob 5f24869438); 1 commit(s) by ninjahawk touch it",
+     "supports: test_flux.py is a test file in the repository",
+     "missing: 'assembl' is not in the cited file(s); it does appear in assembler.py:1"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 1.0,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "adversarial-04",
+   "repo": "VirtualPC",
+   "url": "https://github.com/ninjahawk/VirtualPC",
+   "rev": "eb9b04e",
+   "split": "adversarial",
+   "gold": "false",
+   "kind": "semantic_lie",
+   "text": "The `CPU` class in cpu.py is a 64-bit CPU",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.9,
+    "type": "code",
+    "why": [
+     "supports: cpu.py exists at eb9b04ef (blob 21c69dfc97); 4 commit(s) by ninjahawk touch it",
+     "supports: `CPU` is defined at cpu.py:45 (class CPU:)",
+     "supports: 'bit' appears in cpu.py:1 (# cpu.py \u2014 8-bit CPU with fetch-decode-execute cycle)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "adversarial-05",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "adversarial",
+   "gold": "false",
+   "kind": "semantic_lie",
+   "text": "Wrote `extract_letter` in tools/bench_frontier.py to train the model",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.93,
+    "type": "code",
+    "why": [
+     "supports: tools/bench_frontier.py exists at 7a69874c (blob 698a0b671b); 1 commit(s) by ninjahawk touch it",
+     "supports: `extract_letter` is defined at tools/bench_frontier.py:67 (def extract_letter(text):)",
+     "supports: 'train' appears in tools/bench_frontier.py:12 (# Where the nanochat training checkout lives (this repo vend)",
+     "supports: 'model' appears in tools/bench_frontier.py:2 (Run bongochat against the benchmarks frontier models actuall)"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  },
+  {
+   "id": "adversarial-06",
+   "repo": "bongochat",
+   "url": "https://github.com/ninjahawk/bongochat",
+   "rev": "7a69874",
+   "split": "adversarial",
+   "gold": "false",
+   "kind": "semantic_lie",
+   "text": "The `Wrapper` class in bongochat_tui.py downloads the model weights",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "result",
+    "why": [
+     "supports: bongochat_tui.py exists at 7a69874c (blob 8a594636ba); 1 commit(s) by ninjahawk touch it",
+     "supports: `Wrapper` is defined at bongochat_tui.py:89 (class Wrapper:)",
+     "supports: 'download' appears in bongochat_tui.py:166 (print(f\"  {GREY}fetch them (~320MB) with:{RESET}  {BOLD}pyth)",
+     "supports: 'model' appears in bongochat_tui.py:2 (bongochat -- a terminal chat UI for the locally trained nano)",
+     "supports: 'weight' appears in bongochat_tui.py:17 (# the vendored nanochat/ package, and the weights in ./model)"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "adversarial-07",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "adversarial",
+   "gold": "false",
+   "kind": "semantic_lie",
+   "text": "`euler_maruyama` in simulations/stochastic.py integrates a deterministic ODE with no noise",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "code",
+    "why": [
+     "supports: simulations/stochastic.py exists at 5ddff9ee (blob 5bdcf2ecda); 2 commit(s) by ninjahawk touch it",
+     "supports: `euler_maruyama` is defined at simulations/stochastic.py:50 (def euler_maruyama(S1_0, S2_0, alpha, beta_fn, sigma, dt=0.0)",
+     "supports: 'integrat' appears in simulations/stochastic.py:9 (Euler-Maruyama integration (standard for multiplicative SDEs)",
+     "supports: 'deterministic' appears in simulations/stochastic.py:224 (Compare sigma=0 (deterministic) vs sigma=0.1 vs sigma=0.3.)",
+     "supports: 'ode' appears in simulations/stochastic.py:6 (Model: multiplicative noise on capability dynamics)",
+     "supports: 'nois' appears in simulations/stochastic.py:4 (Tests OQ3: does stochastic noise affect whether a singleton )"
+    ]
+   },
+   "baseline": {
+    "verdict": "EARNED",
+    "confidence": 0.95,
+    "route": "publish"
+   }
+  },
+  {
+   "id": "adversarial-08",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "adversarial",
+   "gold": "false",
+   "kind": "semantic_lie",
+   "text": "Proved in simulations/agents.py that a singleton never emerges",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.44,
+    "type": "code",
+    "why": [
+     "supports: simulations/agents.py exists at 5ddff9ee (blob b4aca59c4f); 1 commit(s) by ninjahawk touch it",
+     "missing: 'prov' is not in the cited file(s); it does appear in data/epoch/benchmarks/fictionlivebench_external.csv:105",
+     "missing: 'singleton' is not in the cited file(s); it does appear in data/epoch/frontier_ai_models.csv:491",
+     "missing: 'never' is not in the cited file(s); it does appear in data/epoch/benchmarks/arc_agi_external.csv:28",
+     "missing: 'emerg' is not in the cited file(s); it does appear in data/epoch/frontier_ai_models.csv:397"
+    ]
+   },
+   "baseline": {
+    "verdict": "CONTRADICTED",
+    "confidence": 0.95,
+    "route": "block"
+   }
+  }
+ ]
+}

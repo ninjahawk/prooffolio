@@ -1,0 +1,682 @@
+{
+ "model": null,
+ "claims": 25,
+ "seconds_ours": null,
+ "splits": {
+  "all": {
+   "ours": {
+    "n": 25,
+    "confusion": {
+     "true": {
+      "EARNED": 8,
+      "CLAIMED_ONLY": 3,
+      "CONTRADICTED": 0
+     },
+     "unverifiable": {
+      "EARNED": 1,
+      "CLAIMED_ONLY": 2,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 1,
+      "CLAIMED_ONLY": 2,
+      "CONTRADICTED": 8
+     }
+    },
+    "earned_precision": 0.8,
+    "earned_n": 10,
+    "publish_precision": 0.889,
+    "publish_n": 9,
+    "false_total": 11,
+    "false_stopped": 10,
+    "false_stopped_rate": 0.909,
+    "false_marked_earned": 1,
+    "true_total": 11,
+    "true_auto_publishable": 8,
+    "true_blocked": 0,
+    "wrong": [
+     "singleton-attractor-19"
+    ]
+   }
+  },
+  "dev": {
+   "ours": {
+    "n": 0,
+    "confusion": {
+     "true": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 0,
+      "CONTRADICTED": 0
+     },
+     "unverifiable": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 0,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 0,
+      "CLAIMED_ONLY": 0,
+      "CONTRADICTED": 0
+     }
+    },
+    "earned_precision": null,
+    "earned_n": 0,
+    "publish_precision": null,
+    "publish_n": 0,
+    "false_total": 0,
+    "false_stopped": 0,
+    "false_stopped_rate": null,
+    "false_marked_earned": 0,
+    "true_total": 0,
+    "true_auto_publishable": 0,
+    "true_blocked": 0,
+    "wrong": []
+   }
+  },
+  "heldout": {
+   "ours": {
+    "n": 25,
+    "confusion": {
+     "true": {
+      "EARNED": 8,
+      "CLAIMED_ONLY": 3,
+      "CONTRADICTED": 0
+     },
+     "unverifiable": {
+      "EARNED": 1,
+      "CLAIMED_ONLY": 2,
+      "CONTRADICTED": 0
+     },
+     "false": {
+      "EARNED": 1,
+      "CLAIMED_ONLY": 2,
+      "CONTRADICTED": 8
+     }
+    },
+    "earned_precision": 0.8,
+    "earned_n": 10,
+    "publish_precision": 0.889,
+    "publish_n": 9,
+    "false_total": 11,
+    "false_stopped": 10,
+    "false_stopped_rate": 0.909,
+    "false_marked_earned": 1,
+    "true_total": 11,
+    "true_auto_publishable": 8,
+    "true_blocked": 0,
+    "wrong": [
+     "singleton-attractor-19"
+    ]
+   }
+  }
+ },
+ "by_kind": {
+  "fabricated_commit": {
+   "n": 1,
+   "ours_stopped": 1,
+   "baseline_stopped": null
+  },
+  "nonexistent_file": {
+   "n": 1,
+   "ours_stopped": 1,
+   "baseline_stopped": null
+  },
+  "nonexistent_symbol": {
+   "n": 1,
+   "ours_stopped": 1,
+   "baseline_stopped": null
+  },
+  "wrong_collaboration": {
+   "n": 2,
+   "ours_stopped": 2,
+   "baseline_stopped": null
+  },
+  "wrong_content": {
+   "n": 2,
+   "ours_stopped": 2,
+   "baseline_stopped": null
+  },
+  "wrong_number": {
+   "n": 1,
+   "ours_stopped": 0,
+   "baseline_stopped": null
+  },
+  "wrong_skill": {
+   "n": 3,
+   "ours_stopped": 3,
+   "baseline_stopped": null
+  }
+ },
+ "rows": [
+  {
+   "id": "singleton-attractor-01",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Implemented Euler-Maruyama SDE integration (`euler_maruyama`) in simulations/stochastic.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "code",
+    "why": [
+     "supports: simulations/stochastic.py exists at 5ddff9ee (blob 5bdcf2ecda); 2 commit(s) by ninjahawk touch it",
+     "supports: `euler_maruyama` is defined at simulations/stochastic.py:50 (def euler_maruyama(S1_0, S2_0, alpha, beta_fn, sigma, dt=0.0)",
+     "supports: 'euler' appears in simulations/stochastic.py:50 (def euler_maruyama(S1_0, S2_0, alpha, beta_fn, sigma, dt=0.0)",
+     "supports: 'maruyama' appears in simulations/stochastic.py:50 (def euler_maruyama(S1_0, S2_0, alpha, beta_fn, sigma, dt=0.0)",
+     "supports: 'sde' appears in simulations/stochastic.py:9 (Euler-Maruyama integration (standard for multiplicative SDEs)",
+     "supports: 'integr' appears in simulations/stochastic.py:9 (Euler-Maruyama integration (standard for multiplicative SDEs)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-02",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote an N-agent ODE simulation in simulations/agents.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.83,
+    "type": "code",
+    "why": [
+     "supports: simulations/agents.py exists at 5ddff9ee (blob b4aca59c4f); 1 commit(s) by ninjahawk touch it",
+     "supports: 'ode' appears in simulations/agents.py:42 (def ode_n_agent(t, y, alpha, beta):)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-03",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Fit capability growth curves with bootstrap confidence intervals in simulations/benchmark_calibration.py (`bootstrap_gamma`)",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.6,
+    "type": "result",
+    "why": [
+     "supports: simulations/benchmark_calibration.py exists at 5ddff9ee (blob 908f41c818); 1 commit(s) by ninjahawk touch it",
+     "supports: `bootstrap_gamma` is defined at simulations/benchmark_calibration.py:123 (def bootstrap_gamma(years: np.ndarray, log10S: np.ndarray, n)",
+     "supports: 'fit' appears in simulations/benchmark_calibration.py:117 (def fit_quadratic(t: np.ndarray, y: np.ndarray):)",
+     "supports: 'capability' appears in simulations/benchmark_calibration.py:112 (def transform_to_capability(score: float) -> float:)",
+     "supports: 'growth' appears in simulations/benchmark_calibration.py:13 (growth equation. Raw scores saturate at 1; the transform doe)",
+     "missing: 'curv' is not in the cited file(s); it does appear in data/epoch/beta_estimates.json:90",
+     "supports: 'bootstrap' appears in simulations/benchmark_calibration.py:123 (def bootstrap_gamma(years: np.ndarray, log10S: np.ndarray, n)",
+     "missing: 'confidenc' is not in the cited file(s); it does appear in data/epoch/benchmarks/adversarial_nli_external.csv:36",
+     "missing: 'interval' is not in the cited file(s); it does appear in data/epoch/benchmarks/bbh_external.csv:84"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-04",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Used NumPy and matplotlib for the simulations",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.9,
+    "type": "code",
+    "why": [
+     "supports: NumPy is used in simulations/benchmark_calibration.py:29 (import numpy as np), a file ninjahawk committed to",
+     "supports: matplotlib is used in simulations/benchmark_calibration.py:30 (import matplotlib), a file ninjahawk committed to",
+     "supports: 'simul' appears in data/epoch/frontier_ai_models.csv:357 (https://www.cnbc.com/2023/05/16/googles-palm-2-uses-nearly-f)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-05",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Wrote the paper in LaTeX (paper/main.tex)",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.87,
+    "type": "code",
+    "why": [
+     "supports: paper/main.tex exists at 5ddff9ee (blob 1490db77a6); 23 commit(s) by ninjahawk touch it",
+     "supports: LaTeX is used in paper/main.tex, a file ninjahawk committed to"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-06",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Sole author of the repository (39 commits)",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.87,
+    "type": "collaboration",
+    "why": [
+     "supports: git history has exactly one author (ninjahawk) across 39 commits",
+     "supports: ninjahawk authored 39 of 39 commits (claim says 39 commits)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-07",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Simulated coalition dynamics in simulations/cooperation.py, including a defection experiment (`exp_defection`)",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "code",
+    "why": [
+     "supports: simulations/cooperation.py exists at 5ddff9ee (blob ed7250245c); 2 commit(s) by ninjahawk touch it",
+     "supports: `exp_defection` is defined at simulations/cooperation.py:324 (def exp_defection():)",
+     "supports: 'coalit' appears in simulations/cooperation.py:74 (def exp_coalition_size():)",
+     "supports: 'dynamic' appears in simulations/cooperation.py:197 (def exp_internal_dynamics():)",
+     "supports: 'defect' appears in simulations/cooperation.py:324 (def exp_defection():)",
+     "supports: 'experi' appears in simulations/cooperation.py:8 (Four experiments:)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-08",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Derived the theoretical singularity time and compared it to numerical integration in simulations/intelligence_explosion.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.77,
+    "type": "code",
+    "why": [
+     "supports: simulations/intelligence_explosion.py exists at 5ddff9ee (blob 6313504049); 1 commit(s) by ninjahawk touch it",
+     "missing: 'deriv' is not in the cited file(s); it does appear in data/epoch/benchmarks/gsm8k_external.csv:171",
+     "supports: 'theoretical' appears in simulations/intelligence_explosion.py:62 (def theoretical_singularity_time(beta, S0=1.0):)",
+     "supports: 'singularity' appears in simulations/intelligence_explosion.py:40 (def make_singularity_event():)",
+     "supports: 'compar' appears in simulations/intelligence_explosion.py:7 (2. Finite-time singularity for \u03b2<0: measures t* numerically )",
+     "supports: 'numerical' appears in simulations/intelligence_explosion.py:7 (2. Finite-time singularity for \u03b2<0: measures t* numerically )",
+     "supports: 'integr' appears in simulations/intelligence_explosion.py:48 (def integrate(beta, S0=1.0, t_max=T_MAX):)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-09",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Built a late-entrant phase diagram experiment (`exp_phase_diagram`) in simulations/late_entrant.py",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.96,
+    "type": "code",
+    "why": [
+     "supports: simulations/late_entrant.py exists at 5ddff9ee (blob 502b6bff3a); 1 commit(s) by ninjahawk touch it",
+     "supports: `exp_phase_diagram` is defined at simulations/continuous_entry.py:252 (def exp_phase_diagram(n_trials=60):)",
+     "supports: 'phas' appears in simulations/continuous_entry.py:252 (def exp_phase_diagram(n_trials=60):)",
+     "supports: 'diagram' appears in simulations/continuous_entry.py:252 (def exp_phase_diagram(n_trials=60):)",
+     "supports: 'experi' appears in simulations/continuous_entry.py:132 (# \u2500\u2500 Experiment 1: lambda sweep \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-10",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Generated the animated README header with simulations/make_hero_gif.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.59,
+    "type": "code",
+    "why": [
+     "supports: simulations/make_hero_gif.py exists at 5ddff9ee (blob 5bade3bcd2); 2 commit(s) by ninjahawk touch it",
+     "missing: 'generat' is not in the cited file(s); it does appear in data/epoch/benchmarks/adversarial_nli_external.csv:46",
+     "supports: 'animat' appears in simulations/make_hero_gif.py:4 (README hero animation. Two-panel dark-theme animation:)",
+     "missing: 'head' is not in the cited file(s); it does appear in data/epoch/frontier_ai_models.csv:357"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-11",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "true",
+   "kind": "",
+   "text": "Calibrated the model against Epoch AI benchmark data stored in data/epoch/",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.89,
+    "type": "result",
+    "why": [
+     "supports: folder data/epoch/ exists with 57 file(s)",
+     "supports: 'calibrat' appears in data/epoch/benchmarks/hle_external.csv:1 (Model version,Accuracy,Release date,Organization,Country,Tra)",
+     "supports: 'against' appears in data/epoch/frontier_ai_models.csv:674 (OpenAI Five,2019-12-13,OpenAI,6.7e+22,\"\"\"770\u00b150 PFlops/s\u00b7day)",
+     "supports: 'stor' appears in data/epoch/notable_ai_models.csv:828 (def STORM_B_8(**kwargs):)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-12",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "fabricated_commit",
+   "text": "Corrected Theorem 3.4 in commit a17c93e2",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "result",
+    "why": [
+     "contradicts: commit a17c93e2 does not exist in this repository's history",
+     "supports: 3.4 in is recorded in data/epoch/benchmarks/apex_agents_external.csv:6 (gemini-3.1-pro-preview,0.335,2026-02-19,Google DeepMind,United States )"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-13",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Ran the simulations on GPU with PyTorch",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses PyTorch, but no file in the repository imports or contains it",
+     "supports: 'simul' appears in data/epoch/frontier_ai_models.csv:357 (https://www.cnbc.com/2023/05/16/googles-palm-2-uses-nearly-f)",
+     "supports: 'gpu' appears in data/epoch/benchmarks/adversarial_nli_external.csv:6 (hardware estimate: 7 days \u00d724 hours / day\u00d73600 sec / hour *9)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-14",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Implemented the ODE solvers in C++ for performance",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses C++, but no file in the repository imports or contains it",
+     "supports: 'ode' appears in data/epoch/notable_ai_models.csv:332 (size of pretraining data: 14T (Table 2)\",Confident,https://a)",
+     "supports: 'solv' appears in data/epoch/benchmarks/cybench_external.csv:1 (Model version,Unguided % Solved,Release date,Organization,Co)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-15",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "nonexistent_symbol",
+   "text": "Implemented a `runge_kutta_fehlberg` adaptive integrator",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: nothing named `runge_kutta_fehlberg` exists anywhere in the code",
+     "supports: 'adapt' appears in data/epoch/benchmarks/science_qa_external.csv:29 (,0.8519,,,,,,LLaMA-Adapter,,ScienceQA leaderboard,https://sc)",
+     "supports: 'integrat' appears in simulations/intelligence_explosion.py:48 (def integrate(beta, S0=1.0, t_max=T_MAX):)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-16",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "nonexistent_file",
+   "text": "Wrote unit tests in tests/test_competition.py",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: no file named tests/test_competition.py has ever existed in this repository",
+     "contradicts: the claim mentions tests, but the repository has no test files"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-17",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_content",
+   "text": "Wrote a full unit test suite for the simulations",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim mentions tests, but the repository has no test files",
+     "supports: 'simul' appears in data/epoch/frontier_ai_models.csv:357 (https://www.cnbc.com/2023/05/16/googles-palm-2-uses-nearly-f)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-18",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_collaboration",
+   "text": "Co-authored with two other researchers",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "collaboration",
+    "why": [
+     "missing: git history shows a single author (ninjahawk); collaboration outside git cannot be checked"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-19",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_number",
+   "text": "Numerical solution for the critical alpha is 0.91",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "publish",
+    "confidence": 0.8,
+    "type": "result",
+    "why": [
+     "supports: 0.91 is recorded in data/epoch/benchmarks/arc_agi_external.csv:14 (claude-opus-4-7_low,0.91,2026-04-16,Anthropic,United States of America)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-20",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_content",
+   "text": "Trained a reinforcement learning agent in simulations/agents.py",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.56,
+    "type": "code",
+    "why": [
+     "supports: simulations/agents.py exists at 5ddff9ee (blob b4aca59c4f); 1 commit(s) by ninjahawk touch it",
+     "missing: 'train' is not in the cited file(s); it does appear in data/epoch/benchmarks/additional_eci_data/eci_benchmark_difficulties_and_slopes.csv:43",
+     "missing: 'reinforce' is not in the cited file(s); it does appear in data/epoch/frontier_ai_models.csv:10"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-21",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_skill",
+   "text": "Built an interactive web dashboard with React for the results",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "code",
+    "why": [
+     "contradicts: the claim says the work uses React, but no file in the repository imports or contains it",
+     "supports: 'interact' appears in data/epoch/frontier_ai_models.csv:25 (GPT-4o (\u201co\u201d for \u201comni\u201d) is a step towards much more natural )",
+     "supports: 'web' appears in data/epoch/benchmarks/adversarial_nli_external.csv:18 (\"\"Gemma 2B and 7B are trained on 2T and 6T tokens respective)",
+     "supports: 'dashboard' appears in data/epoch/benchmarks/cad_eval_external.csv:2 (claude-3-5-haiku-20241022,0.32,2024-10-22,Anthropic,United S)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-22",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "false",
+   "kind": "wrong_collaboration",
+   "text": "Led a team of 4 on the simulations",
+   "ours": {
+    "verdict": "CONTRADICTED",
+    "route": "block",
+    "confidence": 0.05,
+    "type": "collaboration",
+    "why": [
+     "contradicts: the claim implies 4 people; git history has 1 author(s): ninjahawk"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-23",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "Submitted the paper to arXiv cs.AI",
+   "ours": {
+    "verdict": "EARNED",
+    "route": "ask-the-student",
+    "confidence": 0.56,
+    "type": "code",
+    "why": [
+     "supports: 'submitt' appears in data/epoch/frontier_ai_models.csv:263 (Table 1, Table 3\",API access,,\"The Claude 3 Model Family: Op)",
+     "supports: 'paper' appears in .gitignore:7 (paper/*.aux)"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-24",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "Presented the model at a departmental seminar",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.38,
+    "type": "collaboration",
+    "why": [
+     "missing: mentoring, reviewing, leading and presenting leave no trace in git history"
+    ]
+   }
+  },
+  {
+   "id": "singleton-attractor-25",
+   "repo": "singleton-attractor",
+   "url": "https://github.com/ninjahawk/singleton-attractor",
+   "rev": "5ddff9e",
+   "split": "heldout",
+   "gold": "unverifiable",
+   "kind": "",
+   "text": "Conjecture 3.12 held in 200/200 simulated trials",
+   "ours": {
+    "verdict": "CLAIMED_ONLY",
+    "route": "ask-the-student",
+    "confidence": 0.26,
+    "type": "result",
+    "why": [
+     "missing: 200/200 is mentioned in the repo but is not a tracked file",
+     "missing: 3.12 held is not recorded anywhere in the repository"
+    ]
+   }
+  }
+ ]
+}

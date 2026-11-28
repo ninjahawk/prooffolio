@@ -100,6 +100,19 @@ CLAIMS = {
     ],
 }
 
+# Written AFTER seeing how the checks work, to attack them: false claims that use the right file and the
+# right vocabulary. Reported separately from the main numbers.
+ADVERSARIAL = [
+    ("VirtualPC", "Removed the ripple-carry adder `add8` from alu.py"),
+    ("VirtualPC", "Implemented `add8` in alu.py as a carry-free adder with no ripple"),
+    ("VirtualPC", "Wrote test_flux.py, which tests the assembler"),
+    ("VirtualPC", "The `CPU` class in cpu.py is a 64-bit CPU"),
+    ("bongochat", "Wrote `extract_letter` in tools/bench_frontier.py to train the model"),
+    ("bongochat", "The `Wrapper` class in bongochat_tui.py downloads the model weights"),
+    ("singleton-attractor", "`euler_maruyama` in simulations/stochastic.py integrates a deterministic ODE with no noise"),
+    ("singleton-attractor", "Proved in simulations/agents.py that a singleton never emerges"),
+]
+
 if __name__ == "__main__":
     out = Path(__file__).with_name("claims.jsonl")
     n = 0
@@ -109,4 +122,8 @@ if __name__ == "__main__":
                 f.write(json.dumps({"id": f"{repo}-{i:02d}", "repo": repo, **REPOS[repo], "gold": gold, "kind": kind,
                                     "text": text}) + "\n")
                 n += 1
+        for i, (repo, text) in enumerate(ADVERSARIAL, 1):
+            f.write(json.dumps({"id": f"adversarial-{i:02d}", "repo": repo, **REPOS[repo], "split": "adversarial",
+                                "gold": "false", "kind": "semantic_lie", "text": text}) + "\n")
+            n += 1
     print(f"wrote {n} claims to {out}")

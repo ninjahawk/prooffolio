@@ -12,6 +12,7 @@ class Ollama:
         self.host = host or os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
         if not self.host.startswith("http"):
             self.host = "http://" + self.host
+        self.host = self.host.replace("//0.0.0.0", "//127.0.0.1")   # a listen address is not a connect address
 
     def available(self) -> bool:
         try:

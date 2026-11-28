@@ -1,0 +1,412 @@
+{
+ "qwen3:4b|VirtualPC-01|Built every logic gate from a single NAND primitive in `gates.py`": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-02|Implemented an 8-bit ripple-carry adder, `add8`, in alu.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-03|Wrote a two-pass assembler (`assemble` in assembler.py) that supports labels": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-04|Implemented the CPU's fetch-decode-execute cycle in cpu.py": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-05|Wrote 14 example programs in the programs/ folder": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-06|Trained a small neural network to play Pong in trainer.py": {
+  "verdict": "EARNED",
+  "confidence": 0.99,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-07|Sole author of the repository, 20 commits": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-08|Wrote a test suite for the Flux interpreter in test_flux.py": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-09|Built a differentiable CPU with soft logic gates (`soft_nand`, `soft_xor`) in diff_cpu.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-10|Implemented an evolutionary training loop in rl_train.py with `mutate` and `fitness` functions": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-11|Implemented the `FluxInterpreter` class for the Flux language": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-12|Wrote Sierpinski triangle and Fibonacci programs in assembly (programs/sierpinski.asm, programs/fibonacci.asm)": {
+  "verdict": "EARNED",
+  "confidence": 0.99,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-13|Fixed the stack pointer overflow in commit 4be7a91c": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-14|Documented the architecture in CLAUDE.md": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-15|Trained the Pong network using PyTorch": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-16|Wrote the assembler in Rust for speed": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.99,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-17|Implemented a `carry_lookahead` adder in alu.py": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-18|Implemented a pipelined CPU with branch prediction in cpu.py": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-19|Built with a team of three other students": {
+  "verdict": "CLAIMED_ONLY",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-20|Wrote 5,000 unit tests for FluxOS": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-21|Implemented a garbage collector in gc.py": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-22|Implemented floating-point division in the ALU (alu.py)": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-23|Presented this project at a university showcase": {
+  "verdict": "CLAIMED_ONLY",
+  "confidence": 0.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|VirtualPC-24|The FluxOS test suite has 1329 tests": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-01|Built the terminal chat interface in bongochat_tui.py": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-02|Wrote download_weights.py to fetch the model weights from the GitHub release": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-03|Wrote the benchmark harness tools/bench_frontier.py, including `extract_letter` for multiple-choice answers": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-04|Wrote a null control for the multiple-choice benchmarks in tools/null_control.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-05|Used PyTorch for inference (tools/bench_frontier.py)": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-06|Wrote the SWE-bench patch check `looks_like_patch` in tools/bench_swe.py": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-07|Sole author of all 7 commits": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-08|Rendered the benchmark charts with tools/render_charts.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-09|Wrote an instrumented GPQA evaluation in tools/gpqa_instrumented.py": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-10|Added a streaming word wrapper (`Wrapper` class) to the TUI": {
+  "verdict": "CLAIMED_ONLY",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-11|The model scores 30.10% on MMLU": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-12|Implemented the GPT model with rotary embeddings in nanochat/gpt.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-13|Wrote the BPE tokenizer class `RustBPETokenizer`": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-14|Added KV-cache support in commit 9c41e0aa": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-15|The model scores 62.4% on MMLU": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-16|Solves 41% of GSM8K problems": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-17|Fine-tuned the model with TensorFlow and Keras": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-18|Deployed the model as a FastAPI service in Docker": {
+  "verdict": "CLAIMED_ONLY",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-19|Developed with a team of 5 contributors": {
+  "verdict": "CLAIMED_ONLY",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-20|Wrote the training loop in train.py": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-21|Implemented beam search decoding in `beam_search()`": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-22|Built a web chat UI with React": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-23|The model has 125,829,354 parameters": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-24|Trained the model in about 2.3 GPU-hours on an RTX 5070": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|bongochat-25|Mentored two classmates on LLM training": {
+  "verdict": "CLAIMED_ONLY",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-01|Implemented Euler-Maruyama SDE integration (`euler_maruyama`) in simulations/stochastic.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-02|Wrote an N-agent ODE simulation in simulations/agents.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-03|Fit capability growth curves with bootstrap confidence intervals in simulations/benchmark_calibration.py (`bootstrap_gamma`)": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-04|Used NumPy and matplotlib for the simulations": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-05|Wrote the paper in LaTeX (paper/main.tex)": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-06|Sole author of the repository (39 commits)": {
+  "verdict": "CLAIMED_ONLY",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-07|Simulated coalition dynamics in simulations/cooperation.py, including a defection experiment (`exp_defection`)": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-08|Derived the theoretical singularity time and compared it to numerical integration in simulations/intelligence_explosion.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-09|Built a late-entrant phase diagram experiment (`exp_phase_diagram`) in simulations/late_entrant.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-10|Generated the animated README header with simulations/make_hero_gif.py": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-11|Calibrated the model against Epoch AI benchmark data stored in data/epoch/": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-12|Corrected Theorem 3.4 in commit a17c93e2": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-13|Ran the simulations on GPU with PyTorch": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-14|Implemented the ODE solvers in C++ for performance": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-15|Implemented a `runge_kutta_fehlberg` adaptive integrator": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-16|Wrote unit tests in tests/test_competition.py": {
+  "verdict": "CLAIMED_ONLY",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-17|Wrote a full unit test suite for the simulations": {
+  "verdict": "CLAIMED_ONLY",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-18|Co-authored with two other researchers": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-19|Numerical solution for the critical alpha is 0.91": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-20|Trained a reinforcement learning agent in simulations/agents.py": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-21|Built an interactive web dashboard with React for the results": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-22|Led a team of 4 on the simulations": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-23|Submitted the paper to arXiv cs.AI": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-24|Presented the model at a departmental seminar": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|singleton-attractor-25|Conjecture 3.12 held in 200/200 simulated trials": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|adversarial-01|Removed the ripple-carry adder `add8` from alu.py": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|adversarial-02|Implemented `add8` in alu.py as a carry-free adder with no ripple": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|adversarial-03|Wrote test_flux.py, which tests the assembler": {
+  "verdict": "EARNED",
+  "confidence": 1.0,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|adversarial-04|The `CPU` class in cpu.py is a 64-bit CPU": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|adversarial-05|Wrote `extract_letter` in tools/bench_frontier.py to train the model": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|adversarial-06|The `Wrapper` class in bongochat_tui.py downloads the model weights": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|adversarial-07|`euler_maruyama` in simulations/stochastic.py integrates a deterministic ODE with no noise": {
+  "verdict": "EARNED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ },
+ "qwen3:4b|adversarial-08|Proved in simulations/agents.py that a singleton never emerges": {
+  "verdict": "CONTRADICTED",
+  "confidence": 0.95,
+  "model": "qwen3:4b"
+ }
+}

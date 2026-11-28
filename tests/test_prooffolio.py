@@ -163,6 +163,12 @@ class TestFailureCases(Base):
         self.assertEqual(self.d("Reached 45% on MMLU").verdict, Verdict.CONTRADICTED)
         self.assertEqual(self.d("Authored 40 commits in this repository").verdict, Verdict.CONTRADICTED)
 
+    def test_fail_number_that_only_matches_unrelated_data(self):
+        """Regression for the recorded incorrect decision (EVAL.md, singleton-attractor-19): 42 is in
+        results/bench.json as tests_passed, which says nothing about a damping constant."""
+        d = self.d("The damping constant is 42")
+        self.assertEqual((d.verdict, d.route), (Verdict.CLAIMED_ONLY, Route.ASK))
+
     def test_fail_nonexistent_symbol_and_file(self):
         self.assertEqual(self.d("Implemented `quantum_solver` for the simulator").verdict, Verdict.CONTRADICTED)
         self.assertEqual(self.d("Wrote the GPU backend in gpu_backend.py").verdict, Verdict.CONTRADICTED)
@@ -183,6 +189,29 @@ class TestFailureCases(Base):
         d = self.d("Implemented a symplectic leapfrog integrator in sim.py", llm=LyingModel())
         self.assertNotEqual(d.verdict, Verdict.EARNED)
         self.assertNotEqual(d.route, Route.PUBLISH)
+
+
+    def test_fail_negated_claim_is_escalated(self):
+        d = self.d("Removed `rk4_step` from sim.py")
+        self.assertEqual(d.route, Route.ASK)
+
+    def test_model_review_can_veto_but_never_unlock(self):
+        class Reviewer:
+            model = "fake"
+
+            def __init__(self, answer):
+                self.answer = answer
+
+            def json(self, prompt):
+                return {"consistent": self.answer, "reason": "the code does something else"}
+
+            def text(self, prompt):
+                return ""
+        claim = "Implemented an RK4 integrator (`rk4_step`) in sim.py"
+        self.assertEqual(self.d(claim, llm=Reviewer("no")).route, Route.ASK)          # veto pushes down
+        self.assertEqual(self.d(claim, llm=Reviewer("yes")).route, Route.PUBLISH)     # agreement changes nothing
+        blocked = self.d("Fixed drift in commit 3fa9c2d1", llm=Reviewer("yes"))
+        self.assertEqual(blocked.route, Route.BLOCK)                                  # and cannot rescue a blocked claim
 
 
 class TestAccountability(Base):

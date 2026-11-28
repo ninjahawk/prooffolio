@@ -254,7 +254,11 @@ def check_numbers(repo, ref, student, ev):
                     continue
                 named = pct or not unit or unit == "x" or stem(unit) in low
                 if _same(v, n, approx):
-                    if named or ref.anchors:
+                    # v2 (after held-out error singleton-attractor-19): the same digits somewhere in the repo are
+                    # not evidence. The line must also be about the same thing as the claim.
+                    about = (any(a.lower() in low for a in ref.anchors) or any(t in low for t in ref.terms)
+                             or (bool(unit) and not pct and unit != "x" and stem(unit) in low))
+                    if about:
                         equal.append((f, ln, txt, n))
                 elif pct or (unit and unit != "x" and stem(unit) in tail):
                     other.append((f, ln, txt, n))     # a different figure with the same unit right after it
@@ -394,6 +398,32 @@ def question_for(verdict, evidence, sugg):
             "commit or number, or attest it yourself (published marked SELF-ATTESTED).")
 
 
+NEG_RE = re.compile(r"(removed?|removing|deleted?|dropped|eliminated|never|no|not|without|none)|n't", re.I)
+
+
+def model_review(repo, text, ev, llm):
+    """Veto-only second opinion. The model reads the cited code and may push a claim DOWN to the
+    escalation queue. It has no way to push one up: this is only called for claims already at publish."""
+    cited = next((e for e in ev if e.status == "supports" and e.strength == "strong" and e.pointer.get("blob")), None)
+    if cited is None:
+        return None
+    try:
+        lines = repo.read(cited.pointer["path"], 60000).split("\n")
+        at = max(0, int(cited.pointer.get("line") or 1) - 4)
+        snippet = "\n".join(lines[at:at + 45])[:2600]
+        j = llm.json(f"A student's portfolio claim: \"{text}\"\n\nCode they cite ({cited.pointer['path']}):\n"
+                     f"```\n{snippet}\n```\n\n"
+                     "Does this code do what the claim says? Be strict about what the code does, lenient about wording. "
+                     'Reply as JSON: {"consistent": "yes" | "no" | "unsure", "reason": "max 15 words"}')
+        if str(j.get("consistent", "")).lower() == "no":
+            return _mis("model-review", f"second opinion from {llm.model} (a language model's reading, not a check): "
+                        f"\"{str(j.get('reason', ''))[:120]}\". Confirm the claim yourself or reword it.", llm=llm.model)
+        return Evidence("model-review", "info", "", f"{llm.model} read the cited code and raised no objection "
+                        "(this is not proof and did not affect the verdict)", {"llm": llm.model})
+    except Exception:
+        return None
+
+
 def decide(repo: ReadOnlyRepo, text: str, student: str | None = None, llm=None, origin: str = "student") -> Decision:
     student = student or repo.default_student
     text = " ".join(text.split())
@@ -430,9 +460,20 @@ def decide(repo: ReadOnlyRepo, text: str, student: str | None = None, llm=None, 
                         ev.append(_mis("term", f"'{word}' is only matched through a model-suggested synonym ('{f2[0]}')"))
             except Exception:
                 pass
+    neg = NEG_RE.search(text)
+    if neg:
+        ev.append(_mis("negation", f"the claim states an absence or removal ('{neg.group(0)}'): finding words in a "
+                       "file cannot confirm that something is not there"))
     v = verdict_of(ev)
     conf, parts = score(ev)
     route = route_of(v, conf)
+    if route == Route.PUBLISH and llm is not None:
+        veto = model_review(repo, text, ev, llm)
+        if veto is not None:
+            ev.append(veto)
+            v = verdict_of(ev)
+            conf, parts = score(ev)
+            route = route_of(v, conf)
     cid = hashlib.sha256(f"{repo.source}|{repo.rev}|{student}|{text}".encode()).hexdigest()[:10]
     return Decision(claim_id=cid, text=text, repo=repo.source, rev=repo.rev, student=student, claim_type=ctype,
                     type_rule=rule, verdict=v, confidence=conf, confidence_parts=parts, route=route,

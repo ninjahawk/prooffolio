@@ -75,6 +75,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--baseline", action="store_true")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--review", action="store_true", help="also run ProofFolio with the veto-only model review")
     ap.add_argument("--split", default="", help="dev | heldout (default: all)")
     args = ap.parse_args()
     claims = [json.loads(l) for l in (HERE / "claims.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -92,6 +93,11 @@ def main():
         d = decide(repo, c["text"])
         row = dict(c, ours={"verdict": d.verdict.value, "route": d.route.value, "confidence": d.confidence,
                             "type": d.claim_type.value, "why": [f"{e.status}: {e.detail}" for e in d.evidence]})
+        if args.review:
+            d2 = decide(repo, c["text"], llm=llm)
+            row["ours_review"] = {"verdict": d2.verdict.value, "route": d2.route.value, "confidence": d2.confidence,
+                                  "review": [e.detail for e in d2.evidence if e.check == "model-review"]}
+            print(f"  review {c['id']}: {d.route.value} -> {d2.route.value}", flush=True)
         key = f"{llm.model}|{c['id']}|{c['text']}"
         if args.baseline and key not in cache:
             try:
@@ -112,12 +118,19 @@ def main():
         rows.append(row)
     have_base = all("baseline" in r for r in rows)
     res = {"model": llm.model if have_base else None, "claims": len(rows), "seconds_ours": None, "splits": {}}
-    for name, sel in [("all", rows), ("dev", [r for r in rows if r["split"] == "dev"]),
-                      ("heldout", [r for r in rows if r["split"] == "heldout"])]:
+    main_rows = [r for r in rows if r["split"] != "adversarial"]
+    for name, sel in [("all", main_rows), ("dev", [r for r in rows if r["split"] == "dev"]),
+                      ("heldout", [r for r in rows if r["split"] == "heldout"]),
+                      ("adversarial", [r for r in rows if r["split"] == "adversarial"])]:
+        if not sel:
+            continue
         res["splits"][name] = {"ours": metrics(sel, "ours")}
         if have_base:
             res["splits"][name]["baseline"] = metrics(sel, "baseline")
+        if args.review:
+            res["splits"][name]["ours_review"] = metrics(sel, "ours_review")
     kinds = Counter(r["kind"] for r in rows if r["gold"] == "false")
+    res["claims"] = len(main_rows)
     res["by_kind"] = {k: {"n": n, "ours_stopped": sum(1 for r in rows if r["kind"] == k and r["ours"]["route"] != "publish"),
                           "baseline_stopped": sum(1 for r in rows if r["kind"] == k and r["baseline"]["route"] != "publish")
                           if have_base else None} for k, n in sorted(kinds.items())}
@@ -125,10 +138,13 @@ def main():
     suffix = f"-{args.tag}" if args.tag else ""
     (HERE / "results" / f"results{suffix}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
 
-    L = [f"Claims: {len(rows)} across {len(repos)} repositories "
-         f"({sum(r['gold'] == 'true' for r in rows)} true, {sum(r['gold'] == 'false' for r in rows)} seeded false, "
-         f"{sum(r['gold'] == 'unverifiable' for r in rows)} unverifiable).", ""]
-    for name in ("all", "dev", "heldout"):
+    L = [f"Claims: {len(main_rows)} across {len(repos)} repositories "
+         f"({sum(r['gold'] == 'true' for r in main_rows)} true, {sum(r['gold'] == 'false' for r in main_rows)} seeded false, "
+         f"{sum(r['gold'] == 'unverifiable' for r in main_rows)} unverifiable), plus "
+         f"{len(rows) - len(main_rows)} adversarial claims reported separately.", ""]
+    for name in ("all", "dev", "heldout", "adversarial"):
+        if name not in res["splits"]:
+            continue
         s = res["splits"][name]
         L += [f"### Split: {name} (n={s['ours']['n']})", "",
               "| metric | ProofFolio (deterministic checks) |" + (f" LLM-only judge ({res['model']}) |" if have_base else ""),
