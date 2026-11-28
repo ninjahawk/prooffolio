@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ProofFolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c1b19;--mute:#6b6861;--line:#e2dfd7;--ok:#17633a;--okbg:#e3f3e8;--ask:#8a5a00;--askbg:#fdf0d2;--no:#9b1c1c;--nobg:#fbe3e1;--accent:#1f3a5f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{background:var(--accent);color:#fff;padding:14px 24px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}header span{opacity:.8;font-size:13px}
+main{max-width:1180px;margin:0 auto;padding:18px 24px 60px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+input,button,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+input[type=text]{flex:1;min-width:220px}
+button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent)}button.ghost{background:#fff;color:var(--accent)}
+button.warn{background:#fff;color:var(--no);border-color:var(--no)}button:disabled{opacity:.5;cursor:wait}
+.tabs{display:flex;gap:4px;margin:18px 0 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{background:none;color:var(--mute);border:none;border-bottom:3px solid transparent;border-radius:0}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.claim{font-weight:600}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.b{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.EARNED,.publish,.VERIFIED{background:var(--okbg);color:var(--ok)}.CLAIMED_ONLY,.ask-the-student,.SELF-ATTESTED{background:var(--askbg);color:var(--ask)}
+.CONTRADICTED,.block{background:var(--nobg);color:var(--no)}.t{background:#eceae4;color:#444}
+.q{background:var(--askbg);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:14px}.q.block{background:var(--nobg)}
+details{font-size:13.5px;margin-top:6px}summary{cursor:pointer;color:var(--mute)}
+ul.ev{margin:6px 0 0;padding-left:0;list-style:none}ul.ev li{padding:2px 0 2px 22px;position:relative}
+ul.ev li:before{position:absolute;left:0;font-weight:700}li.supports:before{content:"+";color:var(--ok)}li.contradicts:before{content:"x";color:var(--no)}
+li.missing:before{content:"?";color:var(--ask)}li.info:before{content:"i";color:var(--mute)}
+.mute{color:var(--mute);font-size:13px}.err{background:var(--nobg);color:var(--no);padding:8px 12px;border-radius:6px;margin:8px 0;display:none}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+code{background:#eceae4;padding:1px 4px;border-radius:3px;font-size:12.5px}.stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.gap{border-left:3px solid var(--accent);padding:4px 10px;margin:6px 0;background:#f1f4f8;font-size:13.5px}
+</style></head><body>
+<header><h1>ProofFolio</h1><span>Portfolio claims, checked against what the repository actually shows. The agent reads; only you publish.</span></header>
+<main>
+<div class="bar"><input id="src" type="text" placeholder="https://github.com/owner/repo  (any public repository)">
+<input id="student" type="text" style="max-width:190px;flex:0 1 190px" placeholder="git author (optional)">
+<button id="go" onclick="analyze()">Analyze</button></div>
+<div class="bar"><input id="claim" type="text" placeholder='Type any claim about this repo, e.g. "Implemented an RK4 integrator in sim.py"'>
+<button class="ghost" onclick="post('/api/claim',{text:$('claim').value}).then(()=>$('claim').value='')">Check claim</button>
+<input id="human" type="text" style="max-width:170px;flex:0 1 170px" placeholder="your name (to approve)"></div>
+<div id="err" class="err"></div><div id="meta" class="mute"></div><div id="stat" class="stat"></div>
+<div class="tabs"><button id="t-queue" onclick="tab('queue')">Escalation queue</button><button id="t-all" onclick="tab('all')">All claims</button>
+<button id="t-port" onclick="tab('port')">Published portfolio</button><button id="t-log" onclick="tab('log')">Action log</button></div>
+<div id="view"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let S=null,T='all';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function err(m){const e=$('err');e.textContent=m||'';e.style.display=m?'block':'none'}
+async function post(u,b){err('');b.human=$('human').value;const r=await fetch(u,{method:'POST',body:JSON.stringify(b)});const j=await r.json();
+ if(j.error){err(j.error);if(j.state){S=j.state;render()}return}S=j;render()}
+async function analyze(){const g=$('go');g.disabled=true;g.textContent='Reading repository...';
+ try{await post('/api/analyze',{source:$('src').value,student:$('student').value});T='queue'}finally{g.disabled=false;g.textContent='Analyze';render()}}
+function tab(t){T=t;render()}
+function need(){if(!$('human').value.trim()){err('Type your name first: approvals are recorded under a human name.');$('human').focus();return true}return false}
+function act(id,kind){if(need())return;let v='';if(kind=='pointer'){v=prompt('File, function or commit that shows this work:');if(!v)return}
+ if(kind=='reword'){v=prompt('New wording:',S.claims.find(c=>c.claim_id==id).text);if(!v)return}post('/api/respond',{claim_id:id,kind:kind,value:v})}
+function approve(id){if(need())return;post('/api/approve',{claim_id:id})}
+function undo(id){if(need())return;const r=prompt('Why is this being undone?');if(r===null)return;post('/api/undo',{claim_id:id,reason:r})}
+function card(c){const st=c.status;let btn='';
+ if(st=='published')btn=`<button class="warn" onclick="undo('${c.claim_id}')">Undo publish</button>`;
+ else if(st=='withdrawn')btn='<span class="mute">withdrawn</span>';
+ else{ if(c.route=='publish'||c.attested_by)btn+=`<button onclick="approve('${c.claim_id}')">Approve and publish${c.attested_by?' (self-attested)':''}</button>`;
+  if(c.route=='ask-the-student'&&!c.attested_by)btn+=`<button onclick="act('${c.claim_id}','pointer')">Point to evidence</button><button class="ghost" onclick="act('${c.claim_id}','attest')">Attest myself</button>`;
+  btn+=`<button class="ghost" onclick="act('${c.claim_id}','reword')">Reword</button><button class="ghost" onclick="act('${c.claim_id}','withdraw')">Withdraw</button>`;
+  btn+=`<button class="ghost" title="Shows the permission check: the agent cannot publish on its own" onclick="post('/api/agent_publish',{claim_id:'${c.claim_id}'})">Agent: publish without me</button>`}
+ const parts=Object.entries(c.confidence_parts).map(([k,v])=>`${esc(k)} ${v>=0?'+':''}${v}`).join(', ');
+ return `<div class="card"><div class="claim">${esc(c.text)}</div>
+ <div class="row"><span class="b t">${c.claim_type}</span><span class="b ${c.verdict}">${c.verdict.replace('_','-')}</span>
+ <span class="b ${c.route}">route: ${c.route}</span><span class="mute">confidence ${c.confidence.toFixed(2)} (publish needs EARNED and 0.80)</span>
+ <span class="mute">drafted by ${esc(c.origin)}</span>${st!='open'?`<span class="b t">${st}</span>`:''}</div>
+ ${c.question?`<div class="q ${c.route}">${esc(c.question)}</div>`:''}
+ ${c.gaps.map(g=>`<div class="gap"><b>Knowledge gap: ${esc(g.skill)}</b> <span class="mute">(${g.source.startsWith('llm')?'written by '+esc(g.source)+', not verified':'rule'})</span><br>${esc(g.task)}</div>`).join('')}
+ <div class="row">${btn}</div>
+ <details ${c.route!='publish'?'open':''}><summary>Evidence (${c.evidence.length}) and how this was decided</summary><ul class="ev">
+ ${c.evidence.map(e=>`<li class="${e.status}">${esc(e.detail)} <span class="mute">[${e.check}${e.strength?', '+e.strength:''}]</span></li>`).join('')}</ul>
+ <div class="mute">type rule: ${esc(c.type_rule)} | score: ${parts} | pinned commit <code>${c.rev.slice(0,10)}</code> | student <code>${esc(c.student)}</code></div></details></div>`}
+function render(){if(!S)return;['queue','all','port','log'].forEach(t=>$('t-'+t).className=t==T?'on':'');
+ const m=S.meta;$('meta').innerHTML=m.source?`Repository <code>${esc(m.source)}</code> at <code>${m.rev.slice(0,10)}</code>, student <code>${esc(m.student)}</code>. Access: read-only. Model: ${S.llm?esc(S.llm)+' (drafting and wording only)':'none (rules only)'}.`:'No repository yet. Paste a public GitHub URL above.';
+ const q=S.claims.filter(c=>c.route=='ask-the-student'&&c.status=='open');
+ $('stat').innerHTML=`<span class="b EARNED">${S.counts.EARNED} earned</span><span class="b CLAIMED_ONLY">${S.counts.CLAIMED_ONLY} claimed only</span><span class="b CONTRADICTED">${S.counts.CONTRADICTED} contradicted</span><span class="b t">${q.length} waiting for you</span><span class="b ${S.chain.ok?'EARNED':'CONTRADICTED'}">log chain ${S.chain.ok?'intact':'BROKEN at '+S.chain.broken_at} (${S.chain.entries} entries)</span>`;
+ let h='';
+ if(T=='queue')h=q.length?q.map(card).join(''):'<p class="mute">Nothing is waiting for you.</p>';
+ if(T=='all')h=S.claims.map(card).join('')||'<p class="mute">No claims yet.</p>';
+ if(T=='port'){const p=Object.entries(S.portfolio);h=p.length?p.map(([id,e])=>`<div class="card"><span class="b ${e.badge}">${e.badge}</span> <b>${esc(e.text)}</b><div class="mute">${esc(e.repo)} @ <code>${e.rev.slice(0,10)}</code>, approved by ${esc(e.approved_by)}</div><ul class="ev">${e.evidence.map(x=>`<li class="supports">${esc(x)}</li>`).join('')}</ul><button class="warn" onclick="undo('${id}')">Undo publish</button></div>`).join(''):'<p class="mute">Nothing published. Publishing always needs your approval.</p>';
+  h+='<p class="mute">Each publish is one git commit in the portfolio folder; undo is a revert commit. <a href="/portfolio.md" target="_blank">PORTFOLIO.md</a></p>'}
+ if(T=='log')h='<table><tr><th>#</th><th>time</th><th>actor</th><th>action</th><th>data</th><th>hash</th></tr>'+S.ledger.slice().reverse().map(e=>`<tr><td>${e.seq}</td><td>${e.ts.slice(11,19)}</td><td>${esc(e.actor)}</td><td><b>${e.action}</b></td><td>${esc(JSON.stringify(e.data).slice(0,260))}</td><td><code>${e.hash.slice(0,10)}</code></td></tr>`).join('')+'</table>';
+ $('view').innerHTML=h}
+fetch('/api/state').then(r=>r.json()).then(j=>{S=j;if(j.meta.source)$('src').value=j.meta.source;render()});
+</script></body></html>
