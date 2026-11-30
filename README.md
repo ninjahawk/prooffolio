@@ -9,6 +9,9 @@ append-only, hash-chained log.
 
 Track: Learning & Proof (StudentChakra "Agents that act. Systems that answer.").
 
+Demo video (2 min 53 s, one real run of the whole workflow including a wrong publish and its undo):
+[docs/prooffolio-demo.mp4](docs/prooffolio-demo.mp4). Script: [DEMO.md](DEMO.md).
+
 ## Run it (3 commands)
 
 ```bash
